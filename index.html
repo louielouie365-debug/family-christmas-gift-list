@@ -111,28 +111,21 @@ async function loadGifts() {
 
 async function saveGifts() {
   try {
-    const headers = {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${EDIT_TOKEN}`
-    };
-    if (lastEtag) headers['If-Match'] = lastEtag;
-
     const res = await fetch(WRITE_URL, {
       method: 'PUT',
-      headers,
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${EDIT_TOKEN}`
+      },
       body: JSON.stringify({ gifts })
     });
-
-    if (res.status === 412) {
-      await loadGifts();
-      return false;
-    }
     if (!res.ok) throw new Error('Save failed ' + res.status);
     lastEtag = res.headers.get('etag');
+    document.getElementById('status').textContent = 'Saved! Live • Updates every few seconds';
     return true;
   } catch (e) {
     console.error(e);
-    document.getElementById('status').textContent = 'Save failed. Try again.';
+    document.getElementById('status').textContent = 'Save failed. Check connection and try again.';
     return false;
   }
 }
@@ -194,7 +187,10 @@ document.getElementById('addForm').addEventListener('submit', async (e) => {
     claimed: false,
     added: new Date().toISOString()
   };
-  if (!gift.for || !gift.name) return;
+  if (!gift.for || !gift.name) {
+    document.getElementById('status').textContent = 'Please tap a person and enter a gift name.';
+    return;
+  }
   gifts.push(gift);
   render();
   document.getElementById('giftName').value = '';
