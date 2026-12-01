@@ -156,7 +156,7 @@ function render() {
               <div class="gift-info">
                 <h3>${escapeHtml(g.name)}</h3>
                 ${g.notes ? `<div class="notes">${escapeHtml(g.notes)}</div>` : ''}
-                ${g.link ? `<a href="${escapeHtml(g.link)}" target="_blank" rel="noopener">View item →</a>` : ''}
+                ${g.link ? `<a href="${escapeHtml(normalizeUrl(g.link))}" target="_blank" rel="noopener">View item →</a>` : ''}
                 ${g.price ? `<div style="margin-top:5px; color:#aaa;">${escapeHtml(g.price)}</div>` : ''}
               </div>
               <div>
@@ -174,6 +174,15 @@ function render() {
       </div>
     `;
   }).join('');
+}
+
+function normalizeUrl(url) {
+  if (!url) return '';
+  url = url.trim();
+  if (!/^https?:\/\//i.test(url)) {
+    url = 'https://' + url;
+  }
+  return url;
 }
 
 function escapeHtml(str) {
