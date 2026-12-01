@@ -111,6 +111,7 @@ async function loadGifts() {
 
 async function saveGifts() {
   try {
+    document.getElementById('status').textContent = 'Saving...';
     const res = await fetch(WRITE_URL, {
       method: 'PUT',
       headers: {
@@ -119,13 +120,16 @@ async function saveGifts() {
       },
       body: JSON.stringify({ gifts })
     });
-    if (!res.ok) throw new Error('Save failed ' + res.status);
+    const text = await res.text();
+    if (!res.ok) {
+      document.getElementById('status').textContent = `Save failed (${res.status}): ${text.slice(0, 80)}`;
+      return false;
+    }
     lastEtag = res.headers.get('etag');
     document.getElementById('status').textContent = 'Saved! Live • Updates every few seconds';
     return true;
   } catch (e) {
-    console.error(e);
-    document.getElementById('status').textContent = 'Save failed. Check connection and try again.';
+    document.getElementById('status').textContent = 'Save error: ' + e.message;
     return false;
   }
 }
