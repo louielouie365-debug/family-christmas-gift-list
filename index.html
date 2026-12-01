@@ -27,6 +27,11 @@
   button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(230, 57, 70, 0.6); }
   button.claim { background: linear-gradient(135deg, var(--green), #1d7a6d); box-shadow: 0 4px 15px rgba(42, 157, 143, 0.4); }
   button.claim:hover { box-shadow: 0 6px 20px rgba(42, 157, 143, 0.6); }
+  .person-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; justify-content: center; }
+  .person-btn { background: linear-gradient(135deg, #c41e3a, #8b0000); color: white; border: 2px solid #ffd700; padding: 12px 18px; border-radius: 50px; font-size: 1rem; cursor: pointer; font-weight: 600; box-shadow: 0 4px 12px rgba(196, 30, 58, 0.4); transition: 0.2s; }
+  .person-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 6px 18px rgba(255, 215, 0, 0.5); }
+  .person-btn.selected { background: linear-gradient(135deg, #0b6b3a, #004d26); border-color: #fff; box-shadow: 0 0 15px #ffd700; }
+  .selected-label { text-align: center; margin-bottom: 12px; font-size: 1.1rem; color: var(--gold); min-height: 1.4em; }
   .person-section { margin-bottom: 30px; }
   .person-header { font-size: 1.5rem; color: var(--gold); border-bottom: 3px solid var(--red); padding-bottom: 10px; margin-bottom: 15px; text-shadow: 0 2px 8px rgba(0,0,0,0.4); }
   .gift { display: flex; justify-content: space-between; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.12); }
@@ -51,23 +56,10 @@
   </header>
   <div class="card">
     <h2 style="margin-top:0;">Add a Gift</h2>
+    <div class="selected-label" id="selectedLabel">Tap a name below</div>
+    <div class="person-buttons" id="personButtons"></div>
     <form class="add-form" id="addForm">
-      <select id="forWho" required>
-        <option value="">For who?</option>
-        <option value="Mom">Mom</option>
-        <option value="Dad">Dad</option>
-        <option value="Carter">Carter</option>
-        <option value="Marissa">Marissa</option>
-        <option value="Grandma Raley">Grandma Raley</option>
-        <option value="Malcolm">Malcolm</option>
-        <option value="Grandpa Rodriguez">Grandpa Rodriguez</option>
-        <option value="Grandma Rodriguez">Grandma Rodriguez</option>
-        <option value="Jason">Jason</option>
-        <option value="Lily">Lily</option>
-        <option value="Kyle">Kyle</option>
-        <option value="Ashley">Ashley</option>
-        <option value="Amy">Amy</option>
-      </select>
+      <input type="hidden" id="forWho" required>
       <input type="text" id="giftName" placeholder="Gift name" required>
       <input type="text" id="giftLink" placeholder="Store link (optional)">
       <input type="text" id="giftPrice" placeholder="Price (optional)">
@@ -87,6 +79,21 @@ const WRITE_URL = `https://api.jstash.app/v1/bins/${BIN_ID}`;
 const PEOPLE = ['Mom', 'Dad', 'Carter', 'Marissa', 'Grandma Raley', 'Malcolm', 'Grandpa Rodriguez', 'Grandma Rodriguez', 'Jason', 'Lily', 'Kyle', 'Ashley', 'Amy'];
 let gifts = [];
 let lastEtag = null;
+let selectedPerson = '';
+
+function renderPersonButtons() {
+  const container = document.getElementById('personButtons');
+  container.innerHTML = PEOPLE.map(person => 
+    `<button type="button" class="person-btn ${selectedPerson === person ? 'selected' : ''}" onclick="selectPerson('${person}')">${person}</button>`
+  ).join('');
+}
+
+function selectPerson(person) {
+  selectedPerson = person;
+  document.getElementById('forWho').value = person;
+  document.getElementById('selectedLabel').textContent = `Adding gift for: ${person}`;
+  renderPersonButtons();
+}
 
 async function loadGifts() {
   try {
@@ -190,13 +197,17 @@ document.getElementById('addForm').addEventListener('submit', async (e) => {
   if (!gift.for || !gift.name) return;
   gifts.push(gift);
   render();
-  document.getElementById('addForm').reset();
+  document.getElementById('giftName').value = '';
+  document.getElementById('giftLink').value = '';
+  document.getElementById('giftPrice').value = '';
+  document.getElementById('giftNotes').value = '';
   const ok = await saveGifts();
   if (!ok) await loadGifts();
 });
 
 loadGifts();
 setInterval(loadGifts, 4000);
+renderPersonButtons();
 
 // Cartoonish falling snow
 function createSnow() {
