@@ -161,6 +161,7 @@ function render() {
               </div>
               <div>
                 ${g.claimed ? '<span class="claimed-badge">✓ Claimed</span>' : `<button class="claim" onclick="claimGift(${realIndex})">I'll get this</button>`}
+                <button class="delete" onclick="deleteGift(${realIndex})" style="margin-left:8px; background:linear-gradient(135deg,#555,#333); padding:8px 12px; font-size:0.85rem;">🗑️</button>
               </div>
             </div>
           `;
@@ -184,6 +185,15 @@ function escapeHtml(str) {
 async function claimGift(index) {
   if (!gifts[index] || gifts[index].claimed) return;
   gifts[index].claimed = true;
+  render();
+  const ok = await saveGifts();
+  if (!ok) await loadGifts();
+}
+
+async function deleteGift(index) {
+  if (!gifts[index]) return;
+  if (!confirm('Delete this gift?')) return;
+  gifts.splice(index, 1);
   render();
   const ok = await saveGifts();
   if (!ok) await loadGifts();
