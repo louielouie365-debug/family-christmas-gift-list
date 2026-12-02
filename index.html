@@ -43,6 +43,12 @@
   .empty { text-align: center; padding: 25px; color: rgba(255,255,255,0.5); font-style: italic; }
   .status { text-align: center; font-size: 0.9rem; color: rgba(255,255,255,0.55); margin-top: 15px; }
   footer { text-align: center; padding: 40px 20px; font-size: 0.9rem; color: rgba(255,255,255,0.45); }
+  .claimer-hint { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin: 0 0 12px; }
+  .claimer-row { display: grid; gap: 12px; }
+  @media (min-width: 601px) {
+    .claimer-row { grid-template-columns: 1fr auto; align-items: center; }
+  }
+  #myClaimedList { margin-top: 8px; }
   @media (max-width: 600px) { h1 { font-size: 1.9rem; } .gift { flex-direction: column; gap: 12px; } }
 </style>
 </head>
@@ -66,10 +72,14 @@
       <button type="submit">➕ Add Gift</button>
     </form>
   </div>
-  <div class="card">
-    <h2 style="margin-top:0;">My Claimed Gifts</h2>
-    <input type="text" id="myName" placeholder="Your name (to see what you claimed)" style="width:100%; padding:14px; border:none; border-radius:12px; background:rgba(255,255,255,0.15); color:white; font-size:1rem; margin-bottom:12px;">
-    <div id="myGifts"></div>
+  <div class="card" id="myClaimedCard">
+    <h2 style="margin-top:0;">🎁 My Claimed Gifts</h2>
+    <p class="claimer-hint">Enter your name once (saved on this device) to see gifts you've claimed, including the store link. Everyone else only sees “✓ Claimed.”</p>
+    <form class="add-form claimer-row" id="claimerForm">
+      <input type="text" id="claimerName" placeholder="Your name" autocomplete="name">
+      <button type="submit">Save name</button>
+    </form>
+    <div id="myClaimedList"></div>
   </div>
   <div id="listsContainer"></div>
   <div class="status" id="status">Loading...</div>
@@ -85,6 +95,51 @@ let gifts = [];
 let selectedPerson = '';
 let isSaving = false;
 let pollTimer = null;
+const CLAIMER_KEY = 'giftListClaimerName';
+
+function getMyName() {
+  return (localStorage.getItem(CLAIMER_KEY) || '').trim();
+}
+
+function saveMyName(name) {
+  name = (name || '').trim();
+  if (name) localStorage.setItem(CLAIMER_KEY, name);
+  else localStorage.removeItem(CLAIMER_KEY);
+}
+
+function namesMatch(a, b) {
+  return (a || '').trim().toLowerCase() === (b || '').trim().toLowerCase();
+}
+
+function renderMyClaimed() {
+  const list = document.getElementById('myClaimedList');
+  const input = document.getElementById('claimerName');
+  if (input && document.activeElement !== input) {
+    const stored = getMyName();
+    if (input.value.trim() !== stored) input.value = stored;
+  }
+  if (!list) return;
+  const myName = getMyName();
+  if (!myName) {
+    list.innerHTML = '<div class="empty">Save your name to see gifts you claim here.</div>';
+    return;
+  }
+  const mine = gifts.filter(g => g.claimed && namesMatch(g.claimedBy, myName));
+  if (mine.length === 0) {
+    list.innerHTML = '<div class="empty">You haven\'t claimed any gifts yet.</div>';
+    return;
+  }
+  list.innerHTML = mine.map(g => `
+      <div class="gift">
+        <div class="gift-info">
+          <h3>${escapeHtml(g.name)}</h3>
+          <div class="notes">For ${escapeHtml(g.for || '')}${g.price ? ' • ' + escapeHtml(g.price) : ''}</div>
+          ${g.link ? `<a href="${escapeHtml(normalizeUrl(g.link))}" target="_blank" rel="noopener">View item →</a>` : ''}
+        </div>
+        <span class="claimed-badge">✓ Yours</span>
+      </div>
+    `).join('');
+}
 
 function startPolling() {
   if (pollTimer) clearInterval(pollTimer);
@@ -179,7 +234,7 @@ function render() {
       </div>
     `;
   }).join('');
-  renderMyGifts();
+  renderMyClaimed();
 }
 
 function normalizeUrl(url) {
@@ -193,20 +248,25 @@ function normalizeUrl(url) {
 
 function escapeHtml(str) {
   if (!str) return '';
-  const map = {'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'};
-  return str.replace(/[&<>"']/g, m => map[m]);
+  const map = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+  return String(str).replace(/[&<>"']/g, m => map[m]);
 }
 
 async function claimGift(index) {
   if (!gifts[index] || gifts[index].claimed) return;
-  const myName = document.getElementById('myName').value.trim();
-  if (!myName) {
-    document.getElementById('status').textContent = 'Enter your name above first so we know who is getting this.';
-    document.getElementById('myName').focus();
-    return;
+  let name = getMyName();
+  if (!name) {
+    name = (prompt('Enter your name so this gift appears in My Claimed Gifts:') || '').trim();
+    if (!name) {
+      document.getElementById('status').textContent = 'Enter your name first to claim a gift.';
+      return;
+    }
+    saveMyName(name);
+    const input = document.getElementById('claimerName');
+    if (input) input.value = name;
   }
   gifts[index].claimed = true;
-  gifts[index].claimedBy = myName;
+  gifts[index].claimedBy = name;
   render();
   const ok = await saveGifts();
   if (!ok) await loadGifts();
@@ -218,30 +278,6 @@ async function deleteGift(index) {
   render();
   const ok = await saveGifts();
   if (!ok) await loadGifts();
-}
-
-function renderMyGifts() {
-  const name = document.getElementById('myName').value.trim().toLowerCase();
-  const container = document.getElementById('myGifts');
-  if (!name) {
-    container.innerHTML = '<div class="empty">Enter your name to see gifts you claimed</div>';
-    return;
-  }
-  const mine = gifts.filter(g => g.claimed && (g.claimedBy || '').toLowerCase() === name);
-  if (mine.length === 0) {
-    container.innerHTML = '<div class="empty">You haven’t claimed any gifts yet</div>';
-    return;
-  }
-  container.innerHTML = mine.map(g => `
-    <div class="gift">
-      <div class="gift-info">
-        <h3>${escapeHtml(g.name)} <span style="color:#aaa; font-size:0.9rem;">for ${escapeHtml(g.for)}</span></h3>
-        ${g.notes ? `<div class="notes">${escapeHtml(g.notes)}</div>` : ''}
-        ${g.link ? `<a href="${escapeHtml(normalizeUrl(g.link))}" target="_blank" rel="noopener">View item →</a>` : ''}
-        ${g.price ? `<div style="margin-top:5px; color:#aaa;">${escapeHtml(g.price)}</div>` : ''}
-      </div>
-    </div>
-  `).join('');
 }
 
 document.getElementById('addForm').addEventListener('submit', async (e) => {
@@ -269,15 +305,24 @@ document.getElementById('addForm').addEventListener('submit', async (e) => {
   if (!ok) await loadGifts();
 });
 
+document.getElementById('claimerName').value = getMyName();
+document.getElementById('claimerForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('claimerName').value.trim();
+  if (!name) {
+    document.getElementById('status').textContent = 'Enter your name so claimed gifts can be saved to your list.';
+    return;
+  }
+  saveMyName(name);
+  document.getElementById('claimerName').value = name;
+  render();
+  document.getElementById('status').textContent = 'Name saved on this device.';
+});
+
 loadGifts();
 startPolling();
 renderPersonButtons();
-document.getElementById('myName').addEventListener('input', () => {
-  localStorage.setItem('myGiftName', document.getElementById('myName').value);
-  renderMyGifts();
-});
-const savedName = localStorage.getItem('myGiftName');
-if (savedName) document.getElementById('myName').value = savedName;
+renderMyClaimed();
 
 // Cartoonish falling snow
 function createSnow() {
