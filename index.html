@@ -2,63 +2,562 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#120a2a">
 <title>Family Christmas Gift List 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --red: #e63946; --green: #2a9d8f; --gold: #f4a261; --cream: #fff8f0; --dark: #1a1a2e; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: linear-gradient(180deg, #0f0c29 0%, #302b63 50%, #24243e 100%); color: var(--cream); min-height: 100vh; overflow-x: hidden; }
-  .snow { position: fixed; top: -10%; left: 0; width: 100%; height: 120%; pointer-events: none; z-index: 1; }
-  .snowflake { position: absolute; top: -20px; color: white; user-select: none; animation: fall linear infinite; opacity: 0.8; text-shadow: 0 0 5px #fff; }
-  @keyframes fall {
-    to { transform: translateY(110vh) rotate(360deg); }
+  :root {
+    --red: #e63946;
+    --red-dark: #9c1420;
+    --green: #1f9d6a;
+    --green-dark: #0d6b45;
+    --gold: #ffd76a;
+    --gold-deep: #c79212;
+    --cream: #fff8f0;
+    --dark: #140c2e;
+    --card: #22184a;
+    --ink: #fff8f0;
+    --muted: rgba(255,248,240,0.78);
+    --font: 'Fredoka', 'Segoe UI', system-ui, sans-serif;
   }
-  .container { max-width: 900px; margin: 0 auto; padding: 20px; position: relative; z-index: 2; }
-  header { text-align: center; padding: 40px 0 20px; }
-  h1 { font-size: 2.5rem; margin: 0; text-shadow: 0 0 20px rgba(230, 57, 70, 0.8), 0 0 40px rgba(244, 162, 97, 0.5); letter-spacing: 1px; }
-  .subtitle { color: var(--gold); font-size: 1.1rem; margin-top: 8px; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
-  .card { background: rgba(255,255,255,0.1); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 24px; margin: 20px 0; box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: var(--font);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(255,180,120,0.18), transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(80,60,180,0.25), transparent 45%),
+      linear-gradient(180deg, #0b1230 0%, #1a1548 42%, #24143a 100%);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    overflow: hidden;
+  }
+  .hero .sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .snowflake {
+    position: absolute;
+    top: -30px;
+    color: #fff;
+    user-select: none;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  @keyframes fall {
+    0% { transform: translate3d(0,-10px,0) rotate(0deg); }
+    100% { transform: translate3d(20px, 110vh, 0) rotate(360deg); }
+  }
+  .sparkle {
+    position: absolute;
+    background: #ffe9a8;
+    border: 1px solid #c79212;
+    border-radius: 50%;
+    animation: twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.7); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 420px;
+    height: min(560px, 78vw);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 0 0 36px 36px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.25);
+  }
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+    z-index: 0;
+    background: #152044;
+  }
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(8,10,30,0.06) 0%, rgba(8,10,30,0.1) 50%, rgba(10,8,28,0.4) 100%);
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 28px 16px;
+    max-width: 860px;
+    width: auto;
+    height: auto;
+    align-self: center;
+  }
+  .title-panel {
+    display: inline-block;
+    max-width: 100%;
+    background: #140c2c;
+    border: 2px solid #ffd76a;
+    border-radius: 24px;
+    padding: 20px 28px 22px;
+    box-shadow: 0 4px 0 rgba(0,0,0,.35), 0 8px 20px rgba(0,0,0,.25);
+  }
+  h1 {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: clamp(1.85rem, 6.2vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.12;
+    color: #fffdf6;
+    text-shadow: 0 2px 0 #1a0a18;
+  }
+  h1 .title-emoji {
+    font-size: 0.7em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 6px 20px;
+    border-radius: 999px;
+    color: #ffe9a8;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    border: 2px solid #ffd76a;
+    background: #1a1438;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 8px 18px 20px;
+    position: relative;
+    z-index: 2;
+  }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 1.55rem;
+    font-weight: 650;
+    color: var(--gold);
+  }
+  .card {
+    background: #24184a;
+    border: 2px solid rgba(255, 215, 106, 0.4);
+    border-radius: 24px;
+    padding: 22px;
+    margin: 22px 0;
+    box-shadow: 0 8px 20px rgba(0,0,0,.25);
+  }
   .add-form { display: grid; gap: 12px; }
-  .add-form input, .add-form select, .add-form textarea { padding: 14px; border: none; border-radius: 12px; background: rgba(255,255,255,0.15); color: white; font-size: 1rem; outline: none; transition: 0.2s; }
-  .add-form input:focus, .add-form select:focus, .add-form textarea:focus { background: rgba(255,255,255,0.25); box-shadow: 0 0 0 2px var(--gold); }
-  .add-form input::placeholder, .add-form textarea::placeholder { color: rgba(255,255,255,0.6); }
+  .add-form input, .add-form select, .add-form textarea {
+    padding: 14px 16px;
+    min-height: 48px;
+    border: 2px solid rgba(255,255,255,0.16);
+    border-radius: 14px;
+    background: #140c2e;
+    color: white;
+    font-size: 16px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .add-form textarea { min-height: 0; resize: none; }
+  .add-form input:focus, .add-form select:focus, .add-form textarea:focus {
+    background: #1a1438;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(255,215,106,0.35);
+  }
+  .add-form input::placeholder, .add-form textarea::placeholder { color: rgba(255,255,255,0.55); }
   .add-form select option { background: #1a1a2e; color: white; }
-  button { background: linear-gradient(135deg, var(--red), #c1121f); color: white; border: none; padding: 14px 24px; border-radius: 12px; font-size: 1.05rem; cursor: pointer; font-weight: 600; transition: 0.2s; box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4); }
-  button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(230, 57, 70, 0.6); }
-  button.claim { background: linear-gradient(135deg, var(--green), #1d7a6d); box-shadow: 0 4px 15px rgba(42, 157, 143, 0.4); }
-  button.claim:hover { box-shadow: 0 6px 20px rgba(42, 157, 143, 0.6); }
-  .person-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; justify-content: center; }
-  .person-btn { background: linear-gradient(135deg, #c41e3a, #8b0000); color: white; border: 2px solid #ffd700; padding: 12px 18px; border-radius: 50px; font-size: 1rem; cursor: pointer; font-weight: 600; box-shadow: 0 4px 12px rgba(196, 30, 58, 0.4); transition: 0.2s; }
-  .person-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 6px 18px rgba(255, 215, 0, 0.5); }
-  .person-btn.selected { background: linear-gradient(135deg, #0b6b3a, #004d26); border-color: #fff; box-shadow: 0 0 15px #ffd700; }
-  .selected-label { text-align: center; margin-bottom: 12px; font-size: 1.1rem; color: var(--gold); min-height: 1.4em; }
-  .person-header { font-size: 1.5rem; color: var(--gold); border-bottom: 3px solid var(--red); padding-bottom: 10px; margin-bottom: 15px; text-shadow: 0 2px 8px rgba(0,0,0,0.4); }
-  .gift { display: flex; justify-content: space-between; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  button {
+    font-family: inherit;
+    background: linear-gradient(180deg, #ef4a55 0%, #c1121f 100%);
+    color: white;
+    border: 2px solid #8b1119;
+    padding: 14px 24px;
+    min-height: 48px;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 4px 0 rgba(0,0,0,.35);
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0,0,0,.35); }
+  button:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.35); }
+  button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  button.claim {
+    background: linear-gradient(180deg, #2ecb7a 0%, #147a50 100%);
+    border-color: var(--green-dark);
+  }
+  button.delete {
+    margin-left: 8px;
+    background: linear-gradient(180deg, #6a6a7a, #3a3a48);
+    border-color: #2a2a33;
+    padding: 8px 12px;
+    min-height: 44px;
+    min-width: 44px;
+    font-size: 0.95rem;
+  }
+  .how-it-works-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+    min-height: 48px;
+    min-width: 44px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    border: 2px solid #ffd76a;
+    background: linear-gradient(180deg, #ef4a55 0%, #c1121f 100%);
+    box-shadow: 0 4px 0 rgba(0,0,0,.35);
+    font-size: 1.05rem;
+    color: #fff;
+  }
+  .how-it-works-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 rgba(0,0,0,.35);
+  }
+  .how-it-works-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(0,0,0,.35);
+  }
+  .person-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px 8px;
+    margin-bottom: 18px;
+  }
+  .person-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    flex: 0 0 calc((100% - 16px) / 3);
+    width: calc((100% - 16px) / 3);
+    max-width: 110px;
+    min-width: 0;
+    min-height: 112px;
+    padding: 8px 4px 8px;
+    margin: 0;
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    color: var(--cream);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    box-shadow: none;
+    cursor: pointer;
+  }
+  .person-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: none;
+    background: rgba(255,255,255,0.04);
+  }
+  .person-btn:active { transform: translateY(1px); box-shadow: none; }
+  .person-btn:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .person-shape {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid transparent;
+    border-radius: 14px;
+    padding: 0;
+    box-sizing: content-box;
+  }
+  .person-shape svg {
+    width: 64px;
+    height: 64px;
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 4px 0 rgba(0,0,0,.35));
+  }
+  .person-btn:hover .person-shape svg { filter: drop-shadow(0 6px 0 rgba(0,0,0,.35)); }
+  .person-btn:active .person-shape svg { filter: drop-shadow(0 2px 0 rgba(0,0,0,.35)); }
+  .person-name {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    color: #fff8f0;
+    font-weight: 600;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .person-btn.selected {
+    background: rgba(255, 215, 106, 0.1);
+    border-color: #ffd76a;
+    box-shadow: 0 4px 0 rgba(0,0,0,.35);
+  }
+  .person-btn.selected .person-shape {
+    border-color: #ffd76a;
+  }
+  .person-btn.selected .person-name {
+    color: #ffd76a;
+  }
+  .selected-label {
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+    color: var(--gold);
+    min-height: 1.4em;
+    font-weight: 500;
+  }
+  .person-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.45rem;
+    font-weight: 650;
+    color: var(--gold);
+    border-bottom: 2px solid var(--red);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+  }
+  .person-header-shape {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+  }
+  .person-header-shape svg {
+    width: 28px;
+    height: 28px;
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 2px 0 rgba(0,0,0,.35));
+  }
+  .gift { display: flex; justify-content: space-between; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.12); gap: 12px; }
   .gift:last-child { border-bottom: none; }
-  .gift-info h3 { margin: 0 0 6px; font-size: 1.15rem; }
-  .gift-info .notes { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin: 6px 0; }
-  .gift-info a { color: #a8dadc; font-size: 0.95rem; text-decoration: none; }
+  .gift-info h3 { margin: 0 0 6px; font-size: 1.15rem; font-weight: 600; }
+  .gift-info .notes { color: var(--muted); font-size: 0.95rem; margin: 6px 0; }
+  .gift-info a { color: #9aeff0; font-size: 0.95rem; text-decoration: none; font-weight: 500; }
   .gift-info a:hover { text-decoration: underline; }
-  .claimed-badge { background: var(--green); color: white; padding: 6px 14px; border-radius: 30px; font-size: 0.85rem; font-weight: bold; box-shadow: 0 2px 8px rgba(42,157,143,0.4); }
-  .empty { text-align: center; padding: 25px; color: rgba(255,255,255,0.5); font-style: italic; }
-  .status { text-align: center; font-size: 0.9rem; color: rgba(255,255,255,0.55); margin-top: 15px; }
-  footer { text-align: center; padding: 40px 20px; font-size: 0.9rem; color: rgba(255,255,255,0.45); }
-  .claimer-hint { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin: 0 0 12px; }
+  .gift-price { margin-top: 5px; color: #f0d59a; font-weight: 500; }
+  .emoji { font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif; font-style: normal; font-weight: 400; }
+  .claimed-badge {
+    display: inline-block;
+    background: #ffd700;
+    color: #5a3a00;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    box-shadow: 0 3px 0 rgba(0,0,0,.35);
+    border: 2px solid #8a5a00;
+  }
+  .empty { text-align: center; padding: 25px; color: rgba(255,255,255,0.55); font-style: italic; }
+  .status { text-align: center; font-size: 0.95rem; color: rgba(255,255,255,0.6); margin-top: 15px; }
+  footer { text-align: center; padding: 36px 20px 48px; font-size: 0.95rem; color: rgba(255,255,255,0.55); }
+  .claimer-hint { color: var(--muted); font-size: 0.95rem; margin: 0 0 12px; }
   .claimer-row { display: grid; gap: 12px; }
   @media (min-width: 601px) {
     .claimer-row { grid-template-columns: 1fr auto; align-items: center; }
+    .person-btn {
+      flex: 0 0 110px;
+      width: 110px;
+      max-width: 110px;
+    }
+    .person-shape, .person-shape svg { width: 70px; height: 70px; }
+    .person-name { font-size: 0.85rem; }
   }
   #myClaimedList { margin-top: 8px; }
-  @media (max-width: 600px) { h1 { font-size: 1.9rem; } .gift { flex-direction: column; gap: 12px; } }
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(6,4,20,0.72);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #24184a;
+    border: 2px solid #ffd76a;
+    border-radius: 24px;
+    padding: 24px 24px 22px;
+    max-width: 520px;
+    width: 100%;
+    max-height: min(80vh, 640px);
+    overflow-y: auto;
+    box-shadow: 0 8px 20px rgba(0,0,0,.35);
+    position: relative;
+    color: var(--cream);
+  }
+  .modal h2 { margin: 0 48px 16px 0; font-size: 1.45rem; color: var(--gold); }
+  .modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background: #1a1438;
+    border: 2px solid rgba(255,255,255,0.35);
+    box-shadow: 0 3px 0 rgba(0,0,0,.35);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .modal-close:hover {
+    transform: translateY(-1px);
+    background: #2a2050;
+    box-shadow: 0 4px 0 rgba(0,0,0,.35);
+  }
+  .modal-close:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.35); }
+  .modal ol {
+    margin: 0;
+    padding-left: 1.3em;
+    display: grid;
+    gap: 12px;
+    line-height: 1.45;
+  }
+  body.modal-open { overflow: hidden; }
+  .confetti-burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 200;
+    width: 0;
+    height: 0;
+  }
+  .confetti-piece {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 3px;
+    font-size: 14px;
+    line-height: 1;
+    animation: confetti-fly 0.85s ease-out forwards;
+  }
+  @keyframes confetti-fly {
+    0% { transform: translate(0,0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.7); opacity: 0; }
+  }
+  @media (max-width: 600px) {
+    .hero { min-height: 380px; height: min(460px, 125vw); border-radius: 0 0 28px 28px; }
+    .hero-img { object-position: 62% 32%; }
+    h1 { font-size: clamp(1.7rem, 8.2vw, 2.25rem); }
+    .title-panel { padding: 16px 16px 18px; border-radius: 20px; }
+    .container { padding: 4px 14px 16px; }
+    .card { padding: 18px 16px; border-radius: 20px; margin: 16px 0; }
+    .gift { flex-direction: column; gap: 12px; }
+    .subtitle { letter-spacing: 0.22em; font-size: 0.95rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .snow, .sparkles, .confetti-burst { display: none !important; }
+    .snowflake, .sparkle { animation: none !important; }
+    button, .person-btn, .how-it-works-btn, .modal-close {
+      transition: none !important;
+    }
+    button:hover, .person-btn:hover, .how-it-works-btn:hover {
+      transform: none;
+    }
+  }
 </style>
 </head>
 <body>
-<div class="snow" id="snow"></div>
+<div class="snow" id="snow" aria-hidden="true">
+    <span class="snowflake" style="left:0.24%;font-size:17.0px;animation-duration:13.12s;animation-delay:6.88s;opacity:0.49">❄</span>
+    <span class="snowflake" style="left:5.15%;font-size:18.4px;animation-duration:13.57s;animation-delay:6.27s;opacity:0.67">❅</span>
+    <span class="snowflake" style="left:10.86%;font-size:20.8px;animation-duration:15.51s;animation-delay:4.69s;opacity:0.55">❆</span>
+    <span class="snowflake" style="left:15.33%;font-size:11.6px;animation-duration:16.17s;animation-delay:3.6s;opacity:0.78">✦</span>
+    <span class="snowflake" style="left:20.17%;font-size:19.5px;animation-duration:10.1s;animation-delay:2.01s;opacity:0.84">❄</span>
+    <span class="snowflake" style="left:25.36%;font-size:21.3px;animation-duration:18.0s;animation-delay:4.11s;opacity:0.48">❅</span>
+    <span class="snowflake" style="left:28.88%;font-size:17.8px;animation-duration:10.92s;animation-delay:3.66s;opacity:0.8">❆</span>
+    <span class="snowflake" style="left:34.31%;font-size:18.1px;animation-duration:8.25s;animation-delay:5.69s;opacity:0.6">✦</span>
+    <span class="snowflake" style="left:38.44%;font-size:15.6px;animation-duration:13.86s;animation-delay:3.99s;opacity:0.5">❄</span>
+    <span class="snowflake" style="left:43.31%;font-size:20.5px;animation-duration:14.0s;animation-delay:3.93s;opacity:0.82">❅</span>
+    <span class="snowflake" style="left:47.52%;font-size:15.9px;animation-duration:17.26s;animation-delay:3.83s;opacity:0.66">❆</span>
+    <span class="snowflake" style="left:51.75%;font-size:13.1px;animation-duration:9.29s;animation-delay:0.39s;opacity:0.73">✦</span>
+    <span class="snowflake" style="left:58.17%;font-size:11.4px;animation-duration:14.22s;animation-delay:3.76s;opacity:0.64">❄</span>
+    <span class="snowflake" style="left:61.56%;font-size:22.4px;animation-duration:14.27s;animation-delay:3.65s;opacity:0.64">❅</span>
+    <span class="snowflake" style="left:67.66%;font-size:23.8px;animation-duration:13.46s;animation-delay:4.48s;opacity:0.72">❆</span>
+    <span class="snowflake" style="left:71.12%;font-size:21.2px;animation-duration:13.02s;animation-delay:3.83s;opacity:0.8">✦</span>
+    <span class="snowflake" style="left:76.07%;font-size:14.1px;animation-duration:10.69s;animation-delay:0.26s;opacity:0.71">❄</span>
+    <span class="snowflake" style="left:81.09%;font-size:16.4px;animation-duration:13.23s;animation-delay:3.92s;opacity:0.82">❅</span>
+    <span class="snowflake" style="left:85.12%;font-size:16.8px;animation-duration:13.11s;animation-delay:6.61s;opacity:0.77">❆</span>
+    <span class="snowflake" style="left:90.42%;font-size:22.7px;animation-duration:16.31s;animation-delay:2.53s;opacity:0.82">✦</span>
+    <span class="snowflake" style="left:94.2%;font-size:19.7px;animation-duration:15.85s;animation-delay:4.12s;opacity:0.63">❄</span>
+    <span class="snowflake" style="left:0.63%;font-size:23.5px;animation-duration:16.42s;animation-delay:3.83s;opacity:0.48">❅</span>
+</div>
+<header class="hero">
+  <img class="hero-img" src="hero.jpg" alt="A snowy Pixar-style Christmas village with a glowing tree and wrapped gifts">
+  <div class="hero-shade"></div>
+<div class="sparkles" aria-hidden="true">
+    <span class="sparkle" style="top:8.99%;left:8.81%;width:5.1px;height:5.1px;animation-delay:0.34s;animation-duration:3.44s"></span>
+    <span class="sparkle" style="top:10.82%;left:22.40%;width:7.7px;height:7.7px;animation-delay:0.0s;animation-duration:3.08s"></span>
+    <span class="sparkle" style="top:5.23%;left:79.11%;width:6.8px;height:6.8px;animation-delay:0.87s;animation-duration:3.17s"></span>
+    <span class="sparkle" style="top:11.06%;left:88.17%;width:4.6px;height:4.6px;animation-delay:2.22s;animation-duration:2.14s"></span>
+    <span class="sparkle" style="top:18.73%;left:6.01%;width:6.6px;height:6.6px;animation-delay:3.32s;animation-duration:2.88s"></span>
+    <span class="sparkle" style="top:22.54%;left:89.81%;width:7.4px;height:7.4px;animation-delay:2.06s;animation-duration:3.91s"></span>
+    <span class="sparkle" style="top:29.95%;left:13.64%;width:6.9px;height:6.9px;animation-delay:2.34s;animation-duration:3.86s"></span>
+    <span class="sparkle" style="top:16.38%;left:71.15%;width:5.6px;height:5.6px;animation-delay:1.44s;animation-duration:3.58s"></span>
+    <span class="sparkle" style="top:7.89%;left:38.12%;width:3.3px;height:3.3px;animation-delay:0.37s;animation-duration:3.75s"></span>
+    <span class="sparkle" style="top:10.75%;left:56.89%;width:5.6px;height:5.6px;animation-delay:2.69s;animation-duration:1.86s"></span>
+    <span class="sparkle" style="top:33.52%;left:8.39%;width:7.7px;height:7.7px;animation-delay:1.14s;animation-duration:2.07s"></span>
+    <span class="sparkle" style="top:33.36%;left:93.83%;width:5.2px;height:5.2px;animation-delay:0.54s;animation-duration:2.94s"></span>
+    <span class="sparkle" style="top:19.46%;left:97.31%;width:5.0px;height:5.0px;animation-delay:2.37s;animation-duration:1.95s"></span>
+    <span class="sparkle" style="top:38.12%;left:6.87%;width:7.2px;height:7.2px;animation-delay:0.16s;animation-duration:3.0s"></span>
+    <span class="sparkle" style="top:15.17%;left:30.17%;width:7.4px;height:7.4px;animation-delay:0.66s;animation-duration:3.36s"></span>
+    <span class="sparkle" style="top:22.50%;left:78.18%;width:7.8px;height:7.8px;animation-delay:2.75s;animation-duration:2.94s"></span>
+</div>
+  <div class="hero-content">
+    <div class="title-panel">
+      <h1>
+        <span class="title-emoji">🎄</span>
+        <span>Family Christmas</span>
+        <span>Gift List 2026</span>
+      </h1>
+      <div class="subtitle">Family</div>
+      <div>
+        <button type="button" class="how-it-works-btn" id="howItWorksBtn" aria-haspopup="dialog" aria-controls="howItWorksModal">❄️ How it works</button>
+      </div>
+    </div>
+  </div>
+</header>
 <div class="container">
-  <header>
-    <h1>🎄 Family Christmas Gift List 2026</h1>
-    <div class="subtitle">Mom • Dad • Carter • Marissa • Grandma Raley • Malcolm • Rodriguez family • Jason • Lily • Kyle • Ashley • Amy</div>
-  </header>
   <div class="card">
     <h2 style="margin-top:0;">Add a Gift</h2>
     <div class="selected-label" id="selectedLabel">Tap a name below</div>
@@ -69,7 +568,7 @@
       <input type="text" id="giftLink" placeholder="Store link (optional)">
       <input type="text" id="giftPrice" placeholder="Price (optional)">
       <textarea id="giftNotes" placeholder="Notes or description (optional)" rows="2"></textarea>
-      <button type="submit">➕ Add Gift</button>
+      <button type="submit">+ Add Gift</button>
     </form>
   </div>
   <div class="card" id="myClaimedCard">
@@ -84,6 +583,20 @@
   <div id="listsContainer"></div>
   <div class="status" id="status">Loading...</div>
   <footer>Share this page with family • Claims stay anonymous • Made with ❤️ for Christmas</footer>
+</div>
+<div class="modal-backdrop" id="howItWorksModal" role="dialog" aria-modal="true" aria-labelledby="howItWorksTitle" hidden>
+  <div class="modal" role="document">
+    <button type="button" class="modal-close" id="howItWorksClose" aria-label="Close">×</button>
+    <h2 id="howItWorksTitle">❄️ How it works</h2>
+    <ol>
+      <li><strong>Add a gift.</strong> Tap who it's for, enter the gift name, and optionally add a store link, price, or notes. Then tap Add Gift.</li>
+      <li><strong>Claim a gift.</strong> Type your name once in My Claimed Gifts (it's saved on this device), then tap “I'll get this.” Everyone else only sees “✓ Claimed,” never your name.</li>
+      <li><strong>See your claims.</strong> My Claimed Gifts shows only the gifts you claimed, including the store link.</li>
+      <li><strong>Delete</strong> removes a gift right away, with no undo, so be careful.</li>
+      <li>Store links work even if you leave off https://.</li>
+      <li>The list updates automatically for everyone every few seconds.</li>
+    </ol>
+  </div>
 </div>
 <script>
 const STORAGE_URL = 'https://api.jsonstorage.net/v1/json/5725bb31-8a05-4754-ba35-8f12024e78e4/4ac8af94-6f74-442f-9417-8c3e6542d560';
@@ -148,11 +661,55 @@ function startPolling() {
   }, 6000);
 }
 
+const SHAPE_KINDS = ['ornament', 'star', 'tree', 'present', 'cane', 'ginger', 'snowflake'];
+
+function shapeKindForIndex(i) {
+  return SHAPE_KINDS[i % SHAPE_KINDS.length];
+}
+
+function shapeSvg(kind, index) {
+  if (kind === 'ornament') {
+    const palettes = [
+      { bulb: '#e63946', stroke: '#8b1119', shine: '#ff9aa2' },
+      { bulb: '#1f9d6a', stroke: '#0d4a30', shine: '#8ee0b4' }
+    ];
+    const p = palettes[index % palettes.length];
+    return `<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 8c0-5 8-5 8 1" fill="none" stroke="#ffd76a" stroke-width="2.75" stroke-linecap="round"/><rect x="30" y="9" width="20" height="9" rx="2" fill="#ffd76a" stroke="#8a5a00" stroke-width="1.75"/><circle cx="40" cy="46" r="24" fill="${p.bulb}" stroke="${p.stroke}" stroke-width="2.25"/><rect x="18" y="28" width="44" height="6" fill="#ffd76a" stroke="#8a5a00" stroke-width="1"/><path d="M28 40c3-9 21-9 24 0" fill="none" stroke="${p.shine}" stroke-width="2.25" stroke-linecap="round"/></svg>`;
+  }
+  if (kind === 'star') {
+    return `<svg viewBox="0 0 80 80" aria-hidden="true"><polygon points="40.00,4.00 48.52,28.27 74.24,28.88 53.79,44.48 61.16,69.12 40.00,54.50 18.84,69.12 26.21,44.48 5.76,28.88 31.48,28.27" fill="#ffd76a" stroke="#8a5a00" stroke-width="2.25" stroke-linejoin="round"/></svg>`;
+  }
+  if (kind === 'tree') {
+    return `<svg viewBox="0 0 80 80" aria-hidden="true"><polygon points="40,6 58,26 22,26" fill="#1f9d6a" stroke="#0d4a30" stroke-width="1.75" stroke-linejoin="round"/><polygon points="40,18 64,40 16,40" fill="#1a8a5c" stroke="#0d4a30" stroke-width="1.75" stroke-linejoin="round"/><polygon points="40,32 68,58 12,58" fill="#147a50" stroke="#0d4a30" stroke-width="1.75" stroke-linejoin="round"/><rect x="34" y="57" width="12" height="14" fill="#8b5a2b" stroke="#5a3518" stroke-width="1.5"/><circle cx="32" cy="48" r="2.6" fill="#e63946"/><circle cx="48" cy="46" r="2.6" fill="#ffd76a"/><circle cx="40" cy="36" r="2.6" fill="#e63946"/><polygon points="40,4 42.6,9.5 48.5,9.5 43.8,13 45.6,18.5 40,15.2 34.4,18.5 36.2,13 31.5,9.5 37.4,9.5" fill="#ffd76a" stroke="#8a5a00" stroke-width="1"/></svg>`;
+  }
+  if (kind === 'present') {
+    const palettes = [
+      { box: '#e63946', boxS: '#8b1119', rib: '#ffd76a', ribS: '#8a5a00' },
+      { box: '#1f9d6a', boxS: '#0d4a30', rib: '#e63946', ribS: '#8b1119' }
+    ];
+    const p = palettes[index % palettes.length];
+    return `<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="30" cy="16" rx="11" ry="7.5" fill="${p.rib}" stroke="${p.ribS}" stroke-width="1.6"/><ellipse cx="50" cy="16" rx="11" ry="7.5" fill="${p.rib}" stroke="${p.ribS}" stroke-width="1.6"/><rect x="10" y="24" width="60" height="46" rx="4" fill="${p.box}" stroke="${p.boxS}" stroke-width="2.25"/><rect x="35" y="24" width="10" height="46" fill="${p.rib}" stroke="${p.ribS}" stroke-width="1"/><rect x="10" y="42" width="60" height="10" fill="${p.rib}" stroke="${p.ribS}" stroke-width="1"/><circle cx="40" cy="24" r="6" fill="${p.rib}" stroke="${p.ribS}" stroke-width="1.6"/></svg>`;
+  }
+  if (kind === 'cane') {
+    const id = 'caneClip' + index;
+    return `<svg viewBox="0 0 80 80" aria-hidden="true"><defs><clipPath id="${id}"><rect x="4" y="14" width="72" height="52" rx="26"/></clipPath></defs><g clip-path="url(#${id})"><rect x="4" y="14" width="72" height="52" fill="#fff8f0"/><g transform="rotate(40 40 40)"><rect x="-14" y="-14" width="11" height="130" fill="#e63946"/><rect x="8" y="-14" width="11" height="130" fill="#e63946"/><rect x="30" y="-14" width="11" height="130" fill="#e63946"/><rect x="52" y="-14" width="11" height="130" fill="#e63946"/><rect x="74" y="-14" width="11" height="130" fill="#e63946"/></g></g><rect x="4" y="14" width="72" height="52" rx="26" fill="none" stroke="#9c1420" stroke-width="2.5"/></svg>`;
+  }
+  if (kind === 'ginger') {
+    return `<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="18" r="11" fill="#8b5a2b" stroke="#5a3518" stroke-width="2"/><rect x="28" y="28" width="24" height="28" rx="8" fill="#8b5a2b" stroke="#5a3518" stroke-width="2"/><rect x="10" y="30" width="18" height="10" rx="5" fill="#8b5a2b" stroke="#5a3518" stroke-width="2"/><rect x="52" y="30" width="18" height="10" rx="5" fill="#8b5a2b" stroke="#5a3518" stroke-width="2"/><rect x="26" y="54" width="10" height="18" rx="5" fill="#8b5a2b" stroke="#5a3518" stroke-width="2"/><rect x="44" y="54" width="10" height="18" rx="5" fill="#8b5a2b" stroke="#5a3518" stroke-width="2"/><circle cx="36" cy="16" r="1.6" fill="#fff8f0"/><circle cx="44" cy="16" r="1.6" fill="#fff8f0"/><path d="M36 22c2 2 6 2 8 0" fill="none" stroke="#fff8f0" stroke-width="1.6" stroke-linecap="round"/><circle cx="40" cy="36" r="1.8" fill="#fff8f0"/><circle cx="40" cy="43" r="1.8" fill="#fff8f0"/><circle cx="40" cy="50" r="1.8" fill="#fff8f0"/><path d="M16 33c4 0 6 3 10 3" fill="none" stroke="#fff8f0" stroke-width="1.6" stroke-linecap="round"/><path d="M64 33c-4 0-6 3-10 3" fill="none" stroke="#fff8f0" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  }
+  return `<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#1a4a6e" stroke="#8ec8e8" stroke-width="2"/><g fill="none" stroke="#f3fbff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g><line x1="40" y1="12" x2="40" y2="68"/><path d="M40 20l-8 6 M40 20l8 6 M40 60l-8-6 M40 60l8-6"/></g><g transform="rotate(60 40 40)"><line x1="40" y1="12" x2="40" y2="68"/><path d="M40 20l-8 6 M40 20l8 6 M40 60l-8-6 M40 60l8-6"/></g><g transform="rotate(120 40 40)"><line x1="40" y1="12" x2="40" y2="68"/><path d="M40 20l-8 6 M40 20l8 6 M40 60l-8-6 M40 60l8-6"/></g></g><circle cx="40" cy="40" r="4.5" fill="#f3fbff"/></svg>`;
+}
+
 function renderPersonButtons() {
   const container = document.getElementById('personButtons');
-  container.innerHTML = PEOPLE.map(person => 
-    `<button type="button" class="person-btn ${selectedPerson === person ? 'selected' : ''}" onclick="selectPerson('${person}')">${person}</button>`
-  ).join('');
+  container.innerHTML = PEOPLE.map((person, i) => {
+    const kind = shapeKindForIndex(i);
+    const selected = selectedPerson === person;
+    return `<button type="button" class="person-btn shape-${kind}${selected ? ' selected' : ''}" onclick="selectPerson('${person}')" aria-pressed="${selected ? 'true' : 'false'}">
+      <span class="person-shape" aria-hidden="true">${shapeSvg(kind, i)}</span>
+      <span class="person-name">${escapeHtml(person)}</span>
+    </button>`;
+  }).join('');
 }
 
 function selectPerson(person) {
@@ -217,11 +774,11 @@ function render() {
                 <h3>${escapeHtml(g.name)}</h3>
                 ${g.notes ? `<div class="notes">${escapeHtml(g.notes)}</div>` : ''}
                 ${g.link ? `<a href="${escapeHtml(normalizeUrl(g.link))}" target="_blank" rel="noopener">View item →</a>` : ''}
-                ${g.price ? `<div style="margin-top:5px; color:#aaa;">${escapeHtml(g.price)}</div>` : ''}
+                ${g.price ? `<div class="gift-price">${escapeHtml(g.price)}</div>` : ''}
               </div>
               <div>
                 ${g.claimed ? '<span class="claimed-badge">✓ Claimed</span>' : `<button class="claim" onclick="claimGift(${realIndex})">I'll get this</button>`}
-                <button class="delete" onclick="deleteGift(${realIndex})" style="margin-left:8px; background:linear-gradient(135deg,#555,#333); padding:8px 12px; font-size:0.85rem;">🗑️</button>
+                <button type="button" class="delete" onclick="deleteGift(${realIndex})" aria-label="Delete gift">🗑️</button>
               </div>
             </div>
           `;
@@ -229,7 +786,7 @@ function render() {
 
     return `
       <div class="card person-section">
-        <div class="person-header">${person}</div>
+        <div class="person-header"><span class="person-header-shape" aria-hidden="true">${shapeSvg(shapeKindForIndex(PEOPLE.indexOf(person)), PEOPLE.indexOf(person))}</span>${escapeHtml(person)}</div>
         ${giftsHtml}
       </div>
     `;
@@ -252,6 +809,39 @@ function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, m => map[m]);
 }
 
+function burstConfetti(x, y) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const root = document.createElement('div');
+  root.className = 'confetti-burst';
+  root.setAttribute('aria-hidden', 'true');
+  root.style.left = ((typeof x === 'number') ? x : window.innerWidth / 2) + 'px';
+  root.style.top = ((typeof y === 'number') ? y : window.innerHeight * 0.4) + 'px';
+  const colors = ['#ffd76a', '#ff4d5a', '#2fbf71', '#fff8f0', '#ff9f1c', '#7ce7c4', '#ffd1dc'];
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('span');
+    p.className = 'confetti-piece';
+    const angle = (Math.PI * 2 * i) / 28 + Math.random() * 0.45;
+    const dist = 80 + Math.random() * 140;
+    p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    p.style.setProperty('--dy', (Math.sin(angle) * dist - 30) + 'px');
+    p.style.setProperty('--rot', (Math.random() * 540 - 270) + 'deg');
+    p.style.background = colors[i % colors.length];
+    if (i % 2 === 0) {
+      p.textContent = ['✦', '❄', '★'][i % 3];
+      p.style.background = 'transparent';
+      p.style.color = colors[i % colors.length];
+      p.style.fontSize = (12 + Math.random() * 10) + 'px';
+    } else {
+      p.style.width = (6 + Math.random() * 8) + 'px';
+      p.style.height = (8 + Math.random() * 10) + 'px';
+    }
+    p.style.animationDuration = (0.7 + Math.random() * 0.35) + 's';
+    root.appendChild(p);
+  }
+  document.body.appendChild(root);
+  setTimeout(() => root.remove(), 1100);
+}
+
 async function claimGift(index) {
   if (!gifts[index] || gifts[index].claimed) return;
   let name = getMyName();
@@ -267,6 +857,13 @@ async function claimGift(index) {
   }
   gifts[index].claimed = true;
   gifts[index].claimedBy = name;
+  const btn = document.querySelector('button.claim[onclick="claimGift(' + index + ')"]');
+  if (btn) {
+    const r = btn.getBoundingClientRect();
+    burstConfetti(r.left + r.width / 2, r.top + r.height / 2);
+  } else {
+    burstConfetti();
+  }
   render();
   const ok = await saveGifts();
   if (!ok) await loadGifts();
@@ -319,28 +916,38 @@ document.getElementById('claimerForm').addEventListener('submit', (e) => {
   document.getElementById('status').textContent = 'Name saved on this device.';
 });
 
+const howItWorksBtn = document.getElementById('howItWorksBtn');
+const howItWorksModal = document.getElementById('howItWorksModal');
+const howItWorksClose = document.getElementById('howItWorksClose');
+
+function openHowItWorks() {
+  howItWorksModal.classList.add('open');
+  howItWorksModal.removeAttribute('hidden');
+  document.body.classList.add('modal-open');
+  howItWorksClose.focus();
+}
+
+function closeHowItWorks() {
+  if (!howItWorksModal.classList.contains('open')) return;
+  howItWorksModal.classList.remove('open');
+  howItWorksModal.setAttribute('hidden', '');
+  document.body.classList.remove('modal-open');
+  howItWorksBtn.focus();
+}
+
+howItWorksBtn.addEventListener('click', openHowItWorks);
+howItWorksClose.addEventListener('click', closeHowItWorks);
+howItWorksModal.addEventListener('click', (e) => {
+  if (e.target === howItWorksModal) closeHowItWorks();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeHowItWorks();
+});
+
 loadGifts();
 startPolling();
 renderPersonButtons();
 renderMyClaimed();
-
-// Cartoonish falling snow
-function createSnow() {
-  const snowContainer = document.getElementById('snow');
-  const flakes = ['❄', '❅', '❆', '•', '✦'];
-  for (let i = 0; i < 60; i++) {
-    const flake = document.createElement('div');
-    flake.className = 'snowflake';
-    flake.innerHTML = flakes[Math.floor(Math.random() * flakes.length)];
-    flake.style.left = Math.random() * 100 + 'vw';
-    flake.style.fontSize = (Math.random() * 16 + 10) + 'px';
-    flake.style.animationDuration = (Math.random() * 8 + 6) + 's';
-    flake.style.animationDelay = (Math.random() * 5) + 's';
-    flake.style.opacity = Math.random() * 0.7 + 0.3;
-    snowContainer.appendChild(flake);
-  }
-}
-createSnow();
 </script>
 </body>
 </html>
