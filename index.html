@@ -66,6 +66,11 @@
       <button type="submit">➕ Add Gift</button>
     </form>
   </div>
+  <div class="card">
+    <h2 style="margin-top:0;">My Claimed Gifts</h2>
+    <input type="text" id="myName" placeholder="Your name (to see what you claimed)" style="width:100%; padding:14px; border:none; border-radius:12px; background:rgba(255,255,255,0.15); color:white; font-size:1rem; margin-bottom:12px;">
+    <div id="myGifts"></div>
+  </div>
   <div id="listsContainer"></div>
   <div class="status" id="status">Loading...</div>
   <footer>Share this page with family • Claims stay anonymous • Made with ❤️ for Christmas</footer>
@@ -174,6 +179,7 @@ function render() {
       </div>
     `;
   }).join('');
+  renderMyGifts();
 }
 
 function normalizeUrl(url) {
@@ -193,7 +199,14 @@ function escapeHtml(str) {
 
 async function claimGift(index) {
   if (!gifts[index] || gifts[index].claimed) return;
+  const myName = document.getElementById('myName').value.trim();
+  if (!myName) {
+    document.getElementById('status').textContent = 'Enter your name above first so we know who is getting this.';
+    document.getElementById('myName').focus();
+    return;
+  }
   gifts[index].claimed = true;
+  gifts[index].claimedBy = myName;
   render();
   const ok = await saveGifts();
   if (!ok) await loadGifts();
@@ -201,11 +214,34 @@ async function claimGift(index) {
 
 async function deleteGift(index) {
   if (!gifts[index]) return;
-  if (!confirm('Delete this gift?')) return;
   gifts.splice(index, 1);
   render();
   const ok = await saveGifts();
   if (!ok) await loadGifts();
+}
+
+function renderMyGifts() {
+  const name = document.getElementById('myName').value.trim().toLowerCase();
+  const container = document.getElementById('myGifts');
+  if (!name) {
+    container.innerHTML = '<div class="empty">Enter your name to see gifts you claimed</div>';
+    return;
+  }
+  const mine = gifts.filter(g => g.claimed && (g.claimedBy || '').toLowerCase() === name);
+  if (mine.length === 0) {
+    container.innerHTML = '<div class="empty">You haven’t claimed any gifts yet</div>';
+    return;
+  }
+  container.innerHTML = mine.map(g => `
+    <div class="gift">
+      <div class="gift-info">
+        <h3>${escapeHtml(g.name)} <span style="color:#aaa; font-size:0.9rem;">for ${escapeHtml(g.for)}</span></h3>
+        ${g.notes ? `<div class="notes">${escapeHtml(g.notes)}</div>` : ''}
+        ${g.link ? `<a href="${escapeHtml(normalizeUrl(g.link))}" target="_blank" rel="noopener">View item →</a>` : ''}
+        ${g.price ? `<div style="margin-top:5px; color:#aaa;">${escapeHtml(g.price)}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
 }
 
 document.getElementById('addForm').addEventListener('submit', async (e) => {
@@ -236,6 +272,12 @@ document.getElementById('addForm').addEventListener('submit', async (e) => {
 loadGifts();
 startPolling();
 renderPersonButtons();
+document.getElementById('myName').addEventListener('input', () => {
+  localStorage.setItem('myGiftName', document.getElementById('myName').value);
+  renderMyGifts();
+});
+const savedName = localStorage.getItem('myGiftName');
+if (savedName) document.getElementById('myName').value = savedName;
 
 // Cartoonish falling snow
 function createSnow() {
