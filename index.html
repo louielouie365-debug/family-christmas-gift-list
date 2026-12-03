@@ -573,7 +573,7 @@
   </div>
   <div class="card" id="myClaimedCard">
     <h2 style="margin-top:0;">🎁 My Claimed Gifts</h2>
-    <p class="claimer-hint">Enter your name once (saved on this device) to see gifts you've claimed, including the store link. Everyone else only sees “✓ Claimed.”</p>
+    <p class="claimer-hint">Enter your name once (saved on this device) to see gifts you've claimed, including the store link. Everyone else only sees “✓ Claimed.” The person a gift is for won't see that it's been claimed.</p>
     <form class="add-form claimer-row" id="claimerForm">
       <input type="text" id="claimerName" placeholder="Your name" autocomplete="name">
       <button type="submit">Save name</button>
@@ -590,7 +590,7 @@
     <h2 id="howItWorksTitle">❄️ How it works</h2>
     <ol>
       <li><strong>Add a gift.</strong> Tap who it's for, enter the gift name, and optionally add a store link, price, or notes. Then tap Add Gift.</li>
-      <li><strong>Claim a gift.</strong> Type your name once in My Claimed Gifts (it's saved on this device), then tap “I'll get this.” Everyone else only sees “✓ Claimed,” never your name.</li>
+      <li><strong>Claim a gift.</strong> Type your name once in My Claimed Gifts (it's saved on this device), then tap “I'll get this.” Everyone else only sees “✓ Claimed,” never your name. The person a gift is for won't see that it's been claimed.</li>
       <li><strong>See your claims.</strong> My Claimed Gifts shows only the gifts you claimed, including the store link.</li>
       <li><strong>Delete</strong> removes a gift right away, with no undo, so be careful.</li>
       <li>Store links work even if you leave off https://.</li>
@@ -622,6 +622,18 @@ function saveMyName(name) {
 
 function namesMatch(a, b) {
   return (a || '').trim().toLowerCase() === (b || '').trim().toLowerCase();
+}
+
+// Hide claim status from the person a gift is for, once they have saved their name.
+function isGiftForViewer(g) {
+  const myName = getMyName();
+  return !!(myName && namesMatch(g && g.for, myName));
+}
+
+function claimControlsHtml(g, realIndex) {
+  if (isGiftForViewer(g)) return '';
+  if (g.claimed) return '<span class="claimed-badge">✓ Claimed</span>';
+  return `<button class="claim" onclick="claimGift(${realIndex})">I'll get this</button>`;
 }
 
 function renderMyClaimed() {
@@ -777,7 +789,7 @@ function render() {
                 ${g.price ? `<div class="gift-price">${escapeHtml(g.price)}</div>` : ''}
               </div>
               <div>
-                ${g.claimed ? '<span class="claimed-badge">✓ Claimed</span>' : `<button class="claim" onclick="claimGift(${realIndex})">I'll get this</button>`}
+                ${claimControlsHtml(g, realIndex)}
                 <button type="button" class="delete" onclick="deleteGift(${realIndex})" aria-label="Delete gift">🗑️</button>
               </div>
             </div>
@@ -854,6 +866,11 @@ async function claimGift(index) {
     saveMyName(name);
     const input = document.getElementById('claimerName');
     if (input) input.value = name;
+  }
+  if (namesMatch(gifts[index].for, name)) {
+    render();
+    document.getElementById('status').textContent = 'This gift is on your list, so it can\'t be claimed from here.';
+    return;
   }
   gifts[index].claimed = true;
   gifts[index].claimedBy = name;
