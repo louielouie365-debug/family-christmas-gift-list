@@ -579,9 +579,10 @@
   <div class="modal" role="document">
     <button type="button" class="modal-close" id="identityClose" aria-label="Close">×</button>
     <h2 id="identityTitle">Who are you?</h2>
-    <p class="claimer-hint">This name is only so we can save gifts you claim and hide claims on your own list. It does not change whose wishlist you're viewing.</p>
+    <p class="claimer-hint">This name is only so we can save gifts you claim and hide claims on your own list. It does not change whose wishlist you're viewing. Please use your name as it appears on the family list.</p>
     <form class="add-form" id="claimerForm">
-      <input type="text" id="claimerName" placeholder="Your name" autocomplete="name">
+      <input type="text" id="claimerName" placeholder="Your name" autocomplete="name" list="familyNames">
+      <datalist id="familyNames"></datalist>
       <button type="submit">Save name</button>
     </form>
   </div>
@@ -638,7 +639,7 @@ const API_BASE = 'https://family-gift-list-api.vercel.app/api';
 const INVITE_KEY = 'giftListFamilyCode';
 const POLL_MS = 15000;
 const LIVE_TEXT = 'Live • Updates automatically';
-const PEOPLE = ['Mom', 'Dad', 'Carter', 'Marissa', 'Grandma Raley', 'Malcolm', 'Grandpa Rodriguez', 'Grandma Rodriguez', 'Jason', 'Lily', 'Kyle', 'Ashley', 'Amy'];
+const PEOPLE = ['Mom', 'Dad', 'Misa', 'Carter', 'Jason', 'Nani', 'Grandma Rodriguez', 'Grandma Raley', 'Malcolm', 'Grandpa'];
 let gifts = [];
 let selectedPerson = '';
 let pendingOps = 0;
@@ -709,6 +710,44 @@ function saveMyName(name) {
 
 function namesMatch(a, b) {
   return (a || '').trim().toLowerCase() === (b || '').trim().toLowerCase();
+}
+
+function officialName(name) {
+  const n = (name || '').trim();
+  return PEOPLE.find((p) => namesMatch(p, n)) || '';
+}
+
+// If this device still has an old "I'm" name (for example Kyle) or a typo, clear it
+// and ask again. Matching names are saved in the official spelling.
+let needsIdentityPrompt = false;
+
+function reconcileIdentity() {
+  const me = getMyName();
+  if (!me) return;
+  const official = officialName(me);
+  if (official) {
+    if (official !== me) saveMyName(official);
+    return;
+  }
+  saveMyName('');
+  needsIdentityPrompt = true;
+}
+
+function promptIdentityIfNeeded() {
+  if (!needsIdentityPrompt) return;
+  if (!getInvite() || document.getElementById('inviteModal')?.classList.contains('open')) return;
+  needsIdentityPrompt = false;
+  openIdentityModal(false);
+  setStatus('This device had a name that isn’t on the family list anymore. Please choose your name again.');
+}
+
+function setLiveStatus() {
+  const ident = document.getElementById('identityModal');
+  if (ident && ident.classList.contains('open') && !getMyName()) {
+    setStatus('This device had a name that isn’t on the family list anymore. Please choose your name again.');
+    return;
+  }
+  setStatus(LIVE_TEXT);
 }
 
 // Hide claim status from the person a gift is for, once they have saved their name.
@@ -1013,6 +1052,10 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('focus', refreshSoon);
 
 function renderIdentity() {
+  const list = document.getElementById('familyNames');
+  if (list && list.childElementCount !== PEOPLE.length) {
+    list.innerHTML = PEOPLE.map((p) => `<option value="${p.replace(/"/g, '&quot;')}"></option>`).join('');
+  }
   const nameEl = document.getElementById('identityName');
   const chip = document.getElementById('identityChip');
   const mine = getMyName();
@@ -1290,7 +1333,7 @@ async function loadGifts(force) {
     if (seq !== mutationSeq || (pendingOps > 0 && !force)) return;
     gifts = Array.isArray(data.gifts) ? data.gifts : [];
     render();
-    setStatus(LIVE_TEXT);
+    setLiveStatus();
   } catch (e) {
     if (e.status === 401) {
       inviteRetry = () => loadGifts(true);
@@ -1377,6 +1420,7 @@ document.getElementById('inviteForm').addEventListener('submit', async (e) => {
     inviteRetry = null;
     await loadGifts(true);
     if (retry) await retry();
+    promptIdentityIfNeeded();
   } catch (err) {
     errEl.textContent = 'Could not reach the gift list. Check your connection and try again.';
   } finally {
@@ -1704,9 +1748,14 @@ document.getElementById('chipModal').addEventListener('click', (e) => { if (e.ta
 
 document.getElementById('claimerForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const name = document.getElementById('claimerName').value.trim();
-  if (!name) {
+  const typed = document.getElementById('claimerName').value.trim();
+  const name = officialName(typed);
+  if (!typed) {
     document.getElementById('status').textContent = 'Enter your name so claimed gifts can be saved to your list.';
+    return;
+  }
+  if (!name) {
+    document.getElementById('status').textContent = 'Please enter your name as it appears on the family list.';
     return;
   }
   const pendingId = pendingClaimIndex != null && gifts[pendingClaimIndex] ? gifts[pendingClaimIndex].id : null;
@@ -1766,11 +1815,14 @@ document.addEventListener('keydown', (e) => {
   if (open.length && !document.getElementById('inviteModal').classList.contains('open')) closeModal(open[open.length - 1]);
 });
 
+reconcileIdentity();
+if (!viewingPerson || PEOPLE.indexOf(viewingPerson) === -1) viewingPerson = PEOPLE[0];
 loadGifts();
 startPolling();
 renderPersonButtons();
 renderIdentity();
 render();
+promptIdentityIfNeeded();
 renderCountdown();
 setInterval(renderCountdown, 60 * 1000);
 </script>
