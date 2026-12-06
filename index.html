@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#120a2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Gift List">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>Family Christmas Gift List 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -287,6 +294,11 @@
   }
   .modal ol { margin: 0; padding-left: 1.3em; display: grid; gap: 12px; line-height: 1.45; }
   body.modal-open { overflow: hidden; }
+  .invite-modal .modal { text-align: center; max-width: 420px; }
+  .invite-modal .modal h2 { margin: 6px 0 10px; }
+  .invite-emoji { font-size: 2.6rem; line-height: 1; margin-top: 4px; }
+  .invite-modal .add-form { text-align: left; }
+  .invite-error { min-height: 1.3em; margin: 0; color: #ffc2c2; font-weight: 600; font-size: 0.92rem; }
   .undo-toast {
     display: none; position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
     z-index: 120; align-items: center; gap: 12px;
@@ -336,6 +348,94 @@
     .person-shape, .person-shape svg { width: 64px; height: 64px; }
     .add-gift-btn { flex: 0 0 auto; width: auto; min-width: 180px; align-self: center; }
     .wishlist-header { align-items: center; }
+  }
+
+  /* ---- v6: countdown, photos, stars, status, group, budget ---- */
+  .hero-pills { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
+  .hero-pills .subtitle { margin-top: 0; }
+  .countdown {
+    display: inline-block; padding: 4px 14px; border-radius: 999px;
+    background: #c1121f; color: #fff; border: 2px solid #ffd76a;
+    font-size: 0.9rem; font-weight: 650; letter-spacing: 0.01em; white-space: nowrap;
+  }
+  .countdown.today { background: #1f9d6a; color: #fff; }
+  .gift { align-items: flex-start; }
+  .gift-main { display: flex; gap: 12px; min-width: 0; flex: 1; align-items: flex-start; }
+  .gift.top { border-left: 4px solid #ffd76a; padding-left: 12px; }
+  .gift-thumb {
+    position: relative; flex: 0 0 72px; width: 72px; height: 72px; border-radius: 14px;
+    overflow: hidden; background: #140c2e; border: 2px solid rgba(255,215,106,0.45);
+    box-shadow: var(--lip);
+  }
+  .gift-thumb .thumb-ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .gift-thumb .thumb-ph svg { width: 46px; height: 46px; display: block; }
+  .gift-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #140c2e; }
+  .gift-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 4px; }
+  .gift-title-row h3 { margin: 0; }
+  .top-badge {
+    display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px;
+    background: #ffd76a; color: #5a3a00; border: 2px solid #8a5a00; font-size: 0.78rem; font-weight: 700;
+  }
+  .top-badge .star { font-size: 0.95rem; line-height: 1; }
+  .gift-notes {
+    margin: 4px 0; color: #ffe9a8; font-size: 0.95rem; font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .tag {
+    display: inline-flex; align-items: center; gap: 4px; padding: 1px 9px; border-radius: 999px;
+    border: 2px solid rgba(255,215,106,0.6); background: #1a1438; color: #ffe9a8;
+    font-size: 0.78rem; font-weight: 650;
+  }
+  .claimed-badge.bought { background: #7ce7c4; color: #05402c; border-color: #0d6b45; }
+  button.small, a.small-btn {
+    min-height: 44px; padding: 8px 12px; font-size: 0.9rem; border-radius: 12px;
+  }
+  button.ghost {
+    background: #1a1438; color: var(--cream); border-color: rgba(255,215,106,0.55);
+  }
+  button.ghost[aria-pressed="true"] { background: #ffd76a; color: #5a3a00; border-color: #8a5a00; }
+  button.boughtbtn { background: linear-gradient(180deg, #7ce7c4 0%, #2fbf9a 100%); color: #05402c; border-color: #0d6b45; font-size: 0.9rem; padding: 8px 12px; }
+  button.boughtbtn[aria-pressed="true"] { background: #1a1438; color: #7ce7c4; border-color: #7ce7c4; }
+  .gift-extra { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .gift-actions-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .gift-actions.secondary { gap: 6px; }
+  .group-box {
+    margin-top: 8px; padding: 10px 12px; border-radius: 14px;
+    background: #1a1438; border: 2px dashed rgba(255,215,106,0.55);
+    font-size: 0.93rem;
+  }
+  .group-box .group-line { margin: 2px 0; color: #fff8f0; overflow-wrap: anywhere; }
+  .group-box .group-line b { color: #ffd76a; }
+  .group-box .group-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .budget {
+    margin: 10px 0 14px; padding: 12px 14px; border-radius: 16px;
+    background: #140c2e; border: 2px solid rgba(255,215,106,0.55);
+  }
+  .budget-total { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 700; font-size: 1.1rem; color: #ffd76a; }
+  .budget-total .amt { font-size: 1.45rem; color: #fff8f0; }
+  .budget-rows { margin-top: 8px; display: grid; gap: 4px; font-size: 0.95rem; }
+  .budget-row { display: flex; justify-content: space-between; gap: 10px; }
+  .budget-row .lbl { color: var(--muted); }
+  .budget-row .val { font-weight: 650; }
+  .budget-note { margin: 8px 0 0; color: var(--muted); font-size: 0.85rem; }
+  .field-row { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; }
+  .field-row input[type="checkbox"] { width: 24px; height: 24px; min-height: 0; padding: 0; accent-color: #ffd76a; }
+  .field-help { margin: -4px 0 0; font-size: 0.82rem; color: var(--muted); }
+  .share-line { margin: 4px 0; color: #ffd76a; font-weight: 650; }
+  @media (max-width: 699px) {
+    .hero { min-height: 160px; height: min(184px, 52vw); }
+    .gift-main { width: 100%; }
+    .gift-actions-wrap { align-items: flex-start; width: 100%; }
+    .countdown { font-size: 0.78rem; padding: 3px 10px; }
+    .gift-thumb { flex-basis: 64px; width: 64px; height: 64px; }
+  }
+  /* Fold / small tablet: the gift column is narrow, so stack the actions under the gift like on phones */
+  @media (min-width: 700px) and (max-width: 1099px) {
+    .gift { flex-direction: column; gap: 10px; }
+    .gift-main { width: 100%; }
+    .gift-actions-wrap { align-items: flex-start; width: 100%; }
+    .gift-actions { justify-content: flex-start; }
+    .group-box { width: 100%; }
   }
   @media (prefers-reduced-motion: reduce) {
     .snow, .sparkles, .confetti-burst { display: none !important; }
@@ -398,7 +498,10 @@
         <span>Family Christmas</span>
         <span>Gift List 2026</span>
       </h1>
-      <div class="subtitle">Family</div>
+      <div class="hero-pills">
+        <div class="subtitle">Family</div>
+        <div class="countdown" id="countdown" aria-live="polite"></div>
+      </div>
     </div>
   </div>
 </header>
@@ -445,13 +548,29 @@
     <form class="add-form" id="addForm">
       <input type="text" id="giftName" placeholder="Gift name" required>
       <input type="text" id="giftLink" placeholder="Store link (optional)">
+      <p class="field-help">We'll try to grab a photo from the link. It never blocks adding the gift.</p>
+      <input type="text" id="giftImage" placeholder="Photo link (optional)" inputmode="url" autocapitalize="none">
       <div>
         <div class="field-label">Store (optional)</div>
         <input type="text" id="giftStore" placeholder="Store name" style="width:100%; margin-top:6px;">
       </div>
-      <input type="text" id="giftPrice" placeholder="Price (optional)">
-      <textarea id="giftNotes" placeholder="Notes or description (optional)" rows="2"></textarea>
+      <input type="text" id="giftPrice" placeholder="Price (optional), like $24.99" inputmode="decimal">
+      <textarea id="giftNotes" placeholder="Size, color, or notes (optional)" rows="2"></textarea>
+      <label class="field-row"><input type="checkbox" id="giftTop"> ⭐ Most wanted (shows first)</label>
+      <label class="field-row" id="giftGroupRow"><input type="checkbox" id="giftGroup"> 👥 Group gift (others can chip in)</label>
       <button type="submit">+ Add gift</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="chipModal" role="dialog" aria-modal="true" aria-labelledby="chipTitle" hidden>
+  <div class="modal" role="document">
+    <button type="button" class="modal-close" id="chipClose" aria-label="Close">×</button>
+    <h2 id="chipTitle">👥 Chip in</h2>
+    <p class="claimer-hint" id="chipHint"></p>
+    <form class="add-form" id="chipForm">
+      <input type="text" id="chipAmount" placeholder="Your amount (optional), like $20" inputmode="decimal">
+      <button type="submit">Chip in</button>
     </form>
   </div>
 </div>
@@ -473,6 +592,7 @@
     <button type="button" class="modal-close" id="myClaimsClose" aria-label="Close">×</button>
     <h2 id="myClaimsTitle">🎁 My Claims</h2>
     <p class="claimer-hint" id="myClaimsHint">Gifts you've said you'll get, including the store and link. You can unclaim one if your plans change.</p>
+    <div id="myBudget"></div>
     <div id="myClaimedList"></div>
   </div>
 </div>
@@ -482,14 +602,29 @@
     <button type="button" class="modal-close" id="howItWorksClose" aria-label="Close">×</button>
     <h2 id="howItWorksTitle">❄️ How it works</h2>
     <ol>
-      <li><strong>See a list.</strong> Tap someone’s ornament to open their wishlist. You’ll only see one list at a time.</li>
+      <li><strong>Family code.</strong> The first time you open the list on a device, enter the family code. It’s saved on this device, so you won’t be asked again unless the code changes.</li>
+      <li><strong>See a list.</strong> Tap someone’s ornament to open their wishlist. You’ll only see one list at a time. ⭐ gifts are most wanted and show first.</li>
       <li><strong>Say who you are.</strong> Use the “I’m ___” chip (this is not whose list you’re viewing). It’s saved on this device.</li>
-      <li><strong>Add a gift.</strong> Open the list you want, tap Add gift, then enter the name and optionally a store link, store name, price, or notes. If you leave store blank, we’ll fill it from the link.</li>
-      <li><strong>Claim a gift.</strong> Tap “I'll get this.” Other shoppers only see “✓ Claimed,” never your name. The person a gift is for won't see that it's been claimed. You can unclaim a gift you claimed from the gift or from My Claims.</li>
-      <li><strong>My Claims</strong> is always one tap away and shows a count of gifts you’ve claimed, including the store and link.</li>
-      <li><strong>Delete</strong> removes a gift right away. A toast lets you Undo for about 6 seconds, including any claim on that gift.</li>
-      <li>Store links work even if you leave off https://. The list updates automatically for everyone every few seconds.</li>
+      <li><strong>Add a gift.</strong> Tap Add gift on the list you’re viewing. Add a name and, if you like, a store link, photo link, store, price, and size, color, or notes. We try to find a photo from the link, and fill the store from it if you leave it blank. You can mark a gift ⭐ Most wanted or 👥 Group gift.</li>
+      <li><strong>Claim a gift.</strong> Tap “I'll get this.” Other shoppers see “✓ Claimed,” never your name. When you’ve bought it, tap “Mark bought” and others will see “✓ Bought.” The person a gift is for won’t see claims, bought gifts, or group chip-ins.</li>
+      <li><strong>Group gifts.</strong> Tap “Chip in” and add an amount if you want. Other shoppers see who chipped in. You can remove your own chip-in any time.</li>
+      <li><strong>My Claims</strong> is one tap away, with a count. It lists what you’ve claimed or chipped in on, lets you mark bought, unclaim, or remove a chip-in, and totals your budget (claimed vs bought).</li>
+      <li><strong>Delete</strong> removes a gift right away. A toast lets you Undo for about 6 seconds, including claims and chip-ins.</li>
+      <li>Store links work even if you leave off https://. The list updates automatically for everyone while the page is open, and the countdown shows days until Christmas.</li>
     </ol>
+  </div>
+</div>
+
+<div class="modal-backdrop invite-modal" id="inviteModal" role="dialog" aria-modal="true" aria-labelledby="inviteTitle" hidden>
+  <div class="modal" role="document">
+    <div class="invite-emoji" aria-hidden="true">🎄🔑</div>
+    <h2 id="inviteTitle">Family code</h2>
+    <p class="claimer-hint" id="inviteHint">Ho ho ho! Enter the family code to open the gift list. You only need to do this once on this device.</p>
+    <form class="add-form" id="inviteForm">
+      <input type="text" id="inviteCode" placeholder="Family code" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+      <p class="invite-error" id="inviteError" role="alert"></p>
+      <button type="submit" id="inviteSubmit">🎁 Open the list</button>
+    </form>
   </div>
 </div>
 
@@ -499,20 +634,25 @@
 </div>
 
 <script>
-const STORAGE_URL = 'https://api.jsonstorage.net/v1/json/5725bb31-8a05-4754-ba35-8f12024e78e4/4ac8af94-6f74-442f-9417-8c3e6542d560';
-const API_KEY = '8969a471-87b7-4758-9f34-b090d396d9bb';
-const READ_URL = STORAGE_URL;
-const WRITE_URL = `${STORAGE_URL}?apiKey=${API_KEY}`;
+const API_BASE = 'https://family-gift-list-api.vercel.app/api';
+const INVITE_KEY = 'giftListFamilyCode';
+const POLL_MS = 15000;
+const LIVE_TEXT = 'Live • Updates automatically';
 const PEOPLE = ['Mom', 'Dad', 'Carter', 'Marissa', 'Grandma Raley', 'Malcolm', 'Grandpa Rodriguez', 'Grandma Rodriguez', 'Jason', 'Lily', 'Kyle', 'Ashley', 'Amy'];
 let gifts = [];
 let selectedPerson = '';
-let isSaving = false;
+let pendingOps = 0;
+let mutationSeq = 0;
+let lastLoadAt = 0;
+let inviteRetry = null;
 let pollTimer = null;
 const CLAIMER_KEY = 'giftListClaimerName';
 
 
 let viewingPerson = PEOPLE[0];
 let pendingClaimIndex = null;
+let pendingChipKey = null;
+let chipTargetKey = null;
 let storeAutofilled = false;
 let undoState = null;
 let undoTimer = null;
@@ -577,27 +717,126 @@ function isGiftForViewer(g) {
   return !!(myName && namesMatch(g && g.for, myName));
 }
 
+// ---- Gift shape (as returned by the API, already redacted for this viewer) ----
+// { id, for, name, link, store, price, notes, image, top, group, chipIns:[{name,amount,at}],
+//   claimed, bought, mine, added }
+// The server never sends who claimed a gift. `mine` is true on gifts this viewer claimed.
+// The person a gift is for gets claimed/bought/group = false and no chip-ins.
+function giftKey(g) {
+  return g ? g.id : '';
+}
+
+function findGiftIndexByKey(key) {
+  return gifts.findIndex(g => giftKey(g) === key);
+}
+
+function chipInsOf(g) {
+  return Array.isArray(g && g.chipIns) ? g.chipIns.filter(c => c && typeof c === 'object') : [];
+}
+
+function myChipIn(g) {
+  const me = getMyName();
+  if (!me) return null;
+  return chipInsOf(g).find(c => namesMatch(c.name, me)) || null;
+}
+
+function isMyClaim(g) {
+  return !!(g && g.claimed && g.mine && getMyName());
+}
+
+// Everything the viewer has committed to: gifts they claimed plus group gifts they chipped in on.
+// Gifts on the viewer's own list are never included.
+function myItems() {
+  const me = getMyName();
+  if (!me) return [];
+  return gifts.filter(g => !isGiftForViewer(g) && (isMyClaim(g) || (g.group && myChipIn(g))));
+}
+
 function myClaimCount() {
-  const myName = getMyName();
-  if (!myName) return 0;
-  return gifts.filter(g => g.claimed && namesMatch(g.claimedBy, myName)).length;
+  return myItems().length;
 }
 
 function canUnclaim(g) {
-  const myName = getMyName();
-  return !!(g && g.claimed && myName && namesMatch(g.claimedBy, myName));
+  return isMyClaim(g);
 }
 
-function claimControlsHtml(g, realIndex) {
+// Prices like "$24.99", "24", "about $1,200.50", "$20-30" (first number wins) -> cents, or null.
+function parsePriceCents(str) {
+  if (str == null) return null;
+  const m = String(str).replace(/\s/g, '').match(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+/);
+  if (!m) return null;
+  const n = parseFloat(m[0].replace(/,/g, ''));
+  return Number.isFinite(n) ? Math.round(n * 100) : null;
+}
+
+function fmtMoney(cents) {
+  return '$' + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+// What this person is on the hook for on one gift: their chip-in amount for group gifts, else the full price.
+function myShareCents(g) {
+  const chip = g.group ? myChipIn(g) : null;
+  if (chip) {
+    const amt = parsePriceCents(chip.amount);
+    if (amt != null) return { cents: amt, kind: 'share' };
+    if (isMyClaim(g)) return { cents: parsePriceCents(g.price), kind: 'full' };
+    return { cents: null, kind: 'noshare' };
+  }
+  if (isMyClaim(g)) return { cents: parsePriceCents(g.price), kind: 'full' };
+  return { cents: null, kind: 'none' };
+}
+
+function budgetSummary() {
+  let claimed = 0, bought = 0, unpriced = 0;
+  const items = myItems();
+  items.forEach(g => {
+    const s = myShareCents(g);
+    if (s.cents == null) { unpriced++; return; }
+    if (g.bought) bought += s.cents; else claimed += s.cents;
+  });
+  return { claimed, bought, total: claimed + bought, unpriced, count: items.length };
+}
+
+// Never reveal claim/bought/group state on the viewer's own gifts.
+function claimControlsHtml(g, i) {
   if (isGiftForViewer(g)) return '';
   if (g.claimed) {
-    let html = '<span class="claimed-badge">✓ Claimed</span>';
+    let html = g.bought
+      ? '<span class="claimed-badge bought">✓ Bought</span>'
+      : '<span class="claimed-badge">✓ Claimed</span>';
     if (canUnclaim(g)) {
-      html += ` <button type="button" class="unclaim" onclick="unclaimGift(${realIndex})">Unclaim</button>`;
+      html += ` <button type="button" class="boughtbtn" aria-pressed="${g.bought ? 'true' : 'false'}" onclick="toggleBought(${i})">${g.bought ? 'Undo bought' : 'Mark bought'}</button>`;
+      html += ` <button type="button" class="unclaim" onclick="unclaimGift(${i})">Unclaim</button>`;
     }
     return html;
   }
-  return `<button class="claim" onclick="claimGift(${realIndex})">I'll get this</button>`;
+  return `<button class="claim" onclick="claimGift(${i})">I'll get this</button>`;
+}
+
+function groupBoxHtml(g, i) {
+  if (isGiftForViewer(g) || !g.group) return '';
+  const chips = chipInsOf(g);
+  const me = getMyName();
+  const mine = myChipIn(g);
+  const names = chips.length
+    ? chips.map(c => escapeHtml(c.name || 'Someone') + (c.amount ? ' (' + escapeHtml(c.amount) + ')' : '')).join(', ')
+    : 'No one yet';
+  let pledged = 0, any = false;
+  chips.forEach(c => { const a = parsePriceCents(c.amount); if (a != null) { pledged += a; any = true; } });
+  const priceC = parsePriceCents(g.price);
+  const pledgeLine = any
+    ? `<div class="group-line">Pledged: <b>${fmtMoney(pledged)}</b>${priceC != null ? ' of ' + fmtMoney(priceC) : ''}</div>`
+    : '';
+  return `
+    <div class="group-box">
+      <div class="group-line"><b>👥 Group gift</b> · ${chips.length} chipped in</div>
+      <div class="group-line">Chipped in: ${names}</div>
+      ${pledgeLine}
+      <div class="group-btns">
+        <button type="button" class="claim small" onclick="openChipModal(${i})">${mine ? 'Change my chip-in' : 'Chip in'}</button>
+        ${mine ? `<button type="button" class="ghost small" onclick="removeChipIn(${i})">Remove my chip-in</button>` : ''}
+      </div>
+    </div>`;
 }
 
 function normalizeUrl(url) {
@@ -642,12 +881,136 @@ function glanceHtml(g) {
   return `<div class="gift-glance">${parts.join('')}</div>`;
 }
 
-function startPolling() {
-  if (pollTimer) clearInterval(pollTimer);
-  pollTimer = setInterval(() => {
-    if (!isSaving) loadGifts();
-  }, 6000);
+function safeUrl(u) {
+  u = (u || '').trim();
+  if (!u) return '';
+  u = normalizeUrl(u);
+  return /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u : '';
 }
+
+function placeholderKind(g) {
+  const s = String((g && g.name) || '');
+  let h = 0;
+  for (let k = 0; k < s.length; k++) h = (h * 31 + s.charCodeAt(k)) >>> 0;
+  return ['present', 'ornament', 'tree', 'star'][h % 4];
+}
+
+// Thumbnail with a festive placeholder underneath; a broken image just removes itself.
+function thumbHtml(g) {
+  const src = safeUrl(g && g.image);
+  const kind = placeholderKind(g);
+  return `<div class="gift-thumb"><span class="thumb-ph" aria-hidden="true">${shapeSvg(kind, 0)}</span>${
+    src ? `<img src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''
+  }</div>`;
+}
+
+// ---- Photo lookup ----
+// Our own API reads the store page's og:image / twitter:image on the server. Some stores block
+// lookups, so it is best-effort. A manual photo link always works.
+const PHOTO_CACHE_KEY = 'giftListPhotoCache';
+const photoMiss = new Set();
+let photoBlockedUntil = 0;
+
+function readPhotoCache() {
+  try { return JSON.parse(localStorage.getItem(PHOTO_CACHE_KEY) || '{}') || {}; } catch (e) { return {}; }
+}
+
+function writePhotoCache(map) {
+  try { localStorage.setItem(PHOTO_CACHE_KEY, JSON.stringify(map)); } catch (e) { /* ignore */ }
+}
+
+async function fetchProductImage(link) {
+  const target = safeUrl(link);
+  if (!target) return '';
+  const cache = readPhotoCache();
+  if (cache[target]) return cache[target];
+  if (photoMiss.has(target) || Date.now() < photoBlockedUntil) return '';
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 10000);
+  try {
+    const data = await api('/og?url=' + encodeURIComponent(target), { signal: ctl.signal, quiet: true });
+    let img = data && data.image;
+    img = safeUrl(String(img || '').replace(/^http:\/\//i, 'https://'));
+    if (!img) { photoMiss.add(target); return ''; }
+    cache[target] = img;
+    writePhotoCache(cache);
+    return img;
+  } catch (e) {
+    if (e && e.status === 429) photoBlockedUntil = Date.now() + 60 * 60 * 1000;
+    else photoMiss.add(target);
+    return '';
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Runs after a gift is added. Never blocks adding, and a failed lookup is silent.
+async function enrichGiftImage(key) {
+  let i = findGiftIndexByKey(key);
+  if (i < 0 || gifts[i].image || !gifts[i].link) return;
+  const img = await fetchProductImage(gifts[i].link);
+  if (!img) return;
+  i = findGiftIndexByKey(key);
+  if (i < 0 || gifts[i].image) return;
+  gifts[i].image = img;
+  render();
+  await runOp(() => api('/gifts/' + encodeURIComponent(key) + '/image', { method: 'POST', body: { image: img, ifEmpty: true } }), { silent: true });
+}
+
+// ---- Christmas countdown (America/New_York) ----
+function nyDateParts(d) {
+  const f = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric' });
+  const p = {};
+  f.formatToParts(d).forEach(x => { if (x.type !== 'literal') p[x.type] = parseInt(x.value, 10); });
+  return p;
+}
+
+function daysUntilChristmas(now) {
+  const p = nyDateParts(now || new Date());
+  const today = Date.UTC(p.year, p.month - 1, p.day);
+  let xmas = Date.UTC(p.year, 11, 25);
+  if (today > xmas) xmas = Date.UTC(p.year + 1, 11, 25);
+  return Math.round((xmas - today) / 86400000);
+}
+
+function countdownText(now) {
+  const n = daysUntilChristmas(now);
+  if (n === 0) return 'Merry Christmas! 🎄';
+  return n === 1 ? '1 day until Christmas' : n + ' days until Christmas';
+}
+
+function renderCountdown() {
+  const el = document.getElementById('countdown');
+  if (!el) return;
+  el.textContent = countdownText();
+  el.classList.toggle('today', daysUntilChristmas() === 0);
+}
+
+// Poll every 15s, only while the tab is visible, and refresh right away on focus.
+function stopPolling() {
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = null;
+}
+
+function startPolling() {
+  stopPolling();
+  if (document.visibilityState === 'hidden') return;
+  pollTimer = setInterval(() => {
+    if (document.visibilityState !== 'hidden') loadGifts();
+  }, POLL_MS);
+}
+
+function refreshSoon() {
+  if (Date.now() - lastLoadAt < 1500) return;
+  loadGifts();
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') { stopPolling(); return; }
+  refreshSoon();
+  startPolling();
+});
+window.addEventListener('focus', refreshSoon);
 
 function renderIdentity() {
   const nameEl = document.getElementById('identityName');
@@ -693,22 +1056,41 @@ function selectPerson(person) {
 }
 
 function giftsForPerson(person) {
-  return gifts.filter(g => (g.for || '').trim().toLowerCase() === person.toLowerCase());
+  // Most wanted first, otherwise original order. (Claim state never affects order.)
+  const list = gifts.filter(g => (g.for || '').trim().toLowerCase() === person.toLowerCase());
+  return list
+    .map((g, n) => ({ g, n }))
+    .sort((a, b) => (b.g.top ? 1 : 0) - (a.g.top ? 1 : 0) || a.n - b.n)
+    .map(x => x.g);
 }
 
 function giftCardHtml(g) {
-  const realIndex = gifts.indexOf(g);
+  const i = gifts.indexOf(g);
+  const forMe = isGiftForViewer(g);
+  const notes = (g.notes || '').trim();
   return `
-    <div class="gift">
-      <div class="gift-info">
-        <h3>${escapeHtml(g.name)}</h3>
-        ${g.notes ? `<div class="notes">${escapeHtml(g.notes)}</div>` : ''}
-        ${glanceHtml(g)}
-        ${g.link ? `<a href="${escapeHtml(normalizeUrl(g.link))}" target="_blank" rel="noopener">View item →</a>` : ''}
+    <div class="gift${g.top ? ' top' : ''}">
+      <div class="gift-main">
+        ${thumbHtml(g)}
+        <div class="gift-info">
+          <div class="gift-title-row">
+            <h3>${escapeHtml(g.name)}</h3>
+            ${g.top ? '<span class="top-badge"><span class="star" aria-hidden="true">★</span> Most wanted</span>' : ''}
+            ${(!forMe && g.group) ? '<span class="tag">👥 Group gift</span>' : ''}
+          </div>
+          ${notes ? `<div class="gift-notes">📝 ${escapeHtml(notes)}</div>` : ''}
+          ${glanceHtml(g)}
+          ${g.link ? `<a href="${escapeHtml(normalizeUrl(g.link))}" target="_blank" rel="noopener">View item →</a>` : ''}
+          ${groupBoxHtml(g, i)}
+        </div>
       </div>
-      <div class="gift-actions">
-        ${claimControlsHtml(g, realIndex)}
-        <button type="button" class="delete" onclick="deleteGift(${realIndex})" aria-label="Delete gift">🗑️</button>
+      <div class="gift-actions-wrap">
+        <div class="gift-actions">${claimControlsHtml(g, i)}</div>
+        <div class="gift-actions secondary">
+          <button type="button" class="ghost small" aria-pressed="${g.top ? 'true' : 'false'}" onclick="toggleTop(${i})">${g.top ? '★ Most wanted' : '☆ Most wanted'}</button>
+          ${forMe ? '' : `<button type="button" class="ghost small" aria-pressed="${g.group ? 'true' : 'false'}" onclick="toggleGroup(${i})">👥 Group</button>`}
+          <button type="button" class="delete" onclick="deleteGift(${i})" aria-label="Delete gift">🗑️</button>
+        </div>
       </div>
     </div>
   `;
@@ -736,8 +1118,55 @@ function renderWishlist() {
     : personGifts.map(giftCardHtml).join('');
 }
 
+function myItemHtml(g) {
+  const i = gifts.indexOf(g);
+  const claim = isMyClaim(g);
+  const chip = g.group ? myChipIn(g) : null;
+  const s = myShareCents(g);
+  const notes = (g.notes || '').trim();
+  let status = '';
+  if (claim) status += g.bought ? '<span class="claimed-badge bought">✓ Bought</span>' : '<span class="claimed-badge">✓ Yours</span>';
+  else if (chip) status += g.bought ? '<span class="claimed-badge bought">✓ Bought</span>' : '<span class="claimed-badge">👥 Chipped in</span>';
+  let shareLine = '';
+  if (chip) {
+    shareLine = `<div class="share-line">Your share: ${s.cents != null && parsePriceCents(chip.amount) != null ? fmtMoney(s.cents) : 'no amount entered'}</div>`;
+  } else if (claim && s.cents != null) {
+    shareLine = `<div class="share-line">Counts: ${fmtMoney(s.cents)}</div>`;
+  } else if (claim) {
+    shareLine = '<div class="share-line">No price, so not counted</div>';
+  }
+  return `
+    <div class="gift${g.top ? ' top' : ''}">
+      <div class="gift-main">
+        ${thumbHtml(g)}
+        <div class="gift-info">
+          <div class="gift-title-row">
+            <h3>${escapeHtml(g.name)}</h3>
+            ${g.top ? '<span class="top-badge"><span class="star" aria-hidden="true">★</span> Most wanted</span>' : ''}
+            ${g.group ? '<span class="tag">👥 Group gift</span>' : ''}
+          </div>
+          <div class="notes">For ${escapeHtml(g.for || '')}</div>
+          ${notes ? `<div class="gift-notes">📝 ${escapeHtml(notes)}</div>` : ''}
+          ${glanceHtml(g)}
+          ${shareLine}
+          ${g.link ? `<a href="${escapeHtml(normalizeUrl(g.link))}" target="_blank" rel="noopener">View item →</a>` : ''}
+        </div>
+      </div>
+      <div class="gift-actions-wrap">
+        <div class="gift-actions">
+          ${status}
+          ${claim ? `<button type="button" class="boughtbtn" aria-pressed="${g.bought ? 'true' : 'false'}" onclick="toggleBought(${i})">${g.bought ? 'Undo bought' : 'Mark bought'}</button>` : ''}
+          ${claim ? `<button type="button" class="unclaim" onclick="unclaimGift(${i})">Unclaim</button>` : ''}
+          ${chip ? `<button type="button" class="ghost small" onclick="removeChipIn(${i})">Remove chip-in</button>` : ''}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function renderMyClaimed() {
   const list = document.getElementById('myClaimedList');
+  const budget = document.getElementById('myBudget');
   renderIdentity();
   if (!list) return;
   const myName = getMyName();
@@ -745,31 +1174,29 @@ function renderMyClaimed() {
   if (!myName) {
     if (hint) hint.textContent = 'Save your name with the “I’m ___” chip first, so claims can be saved to your list.';
     list.innerHTML = '<div class="empty">Save your name to see gifts you claim here.</div>';
+    if (budget) budget.innerHTML = '';
     return;
   }
-  if (hint) hint.textContent = 'Gifts you’ve said you’ll get, including the store and link. You can unclaim one if your plans change.';
-  const mine = gifts.filter(g => g.claimed && namesMatch(g.claimedBy, myName));
+  if (hint) hint.textContent = 'Gifts you’ve said you’ll get, including the store and link. Mark them bought, or unclaim if your plans change.';
+  const mine = myItems();
   if (mine.length === 0) {
     list.innerHTML = '<div class="empty">You haven\'t claimed any gifts yet.</div>';
+    if (budget) budget.innerHTML = '';
     return;
   }
-  list.innerHTML = mine.map(g => {
-    const realIndex = gifts.indexOf(g);
-    return `
-      <div class="gift">
-        <div class="gift-info">
-          <h3>${escapeHtml(g.name)}</h3>
-          <div class="notes">For ${escapeHtml(g.for || '')}</div>
-          ${glanceHtml(g)}
-          ${g.link ? `<a href="${escapeHtml(normalizeUrl(g.link))}" target="_blank" rel="noopener">View item →</a>` : ''}
+  const b = budgetSummary();
+  if (budget) {
+    budget.innerHTML = `
+      <div class="budget" id="budgetBox">
+        <div class="budget-total"><span>Budget total</span><span class="amt" id="budgetTotal">${fmtMoney(b.total)}</span></div>
+        <div class="budget-rows">
+          <div class="budget-row"><span class="lbl">Claimed, not bought yet</span><span class="val" id="budgetClaimed">${fmtMoney(b.claimed)}</span></div>
+          <div class="budget-row"><span class="lbl">Bought</span><span class="val" id="budgetBought">${fmtMoney(b.bought)}</span></div>
         </div>
-        <div class="gift-actions">
-          <span class="claimed-badge">✓ Yours</span>
-          <button type="button" class="unclaim" onclick="unclaimGift(${realIndex})">Unclaim</button>
-        </div>
-      </div>
-    `;
-  }).join('');
+        <p class="budget-note">Group gifts count your chip-in amount.${b.unpriced ? ' ' + b.unpriced + (b.unpriced === 1 ? ' item has' : ' items have') + ' no price or amount, so it isn’t counted.' : ''}</p>
+      </div>`;
+  }
+  list.innerHTML = mine.map(myItemHtml).join('');
 }
 
 function render() {
@@ -780,46 +1207,182 @@ function render() {
   renderIdentity();
 }
 
-async function loadGifts() {
-  if (isSaving) return;
+function setStatus(text) {
+  const el = document.getElementById('status');
+  if (el) el.textContent = text;
+}
+
+// ---- API ----
+function getInvite() {
+  return (localStorage.getItem(INVITE_KEY) || '').trim();
+}
+
+function saveInvite(code) {
+  code = (code || '').trim();
+  if (code) localStorage.setItem(INVITE_KEY, code);
+  else localStorage.removeItem(INVITE_KEY);
+}
+
+function headerSafe(value) {
+  return /^[\x20-\x7e]*$/.test(value);
+}
+
+async function api(path, opts = {}) {
+  const method = opts.method || 'GET';
+  const headers = { 'X-Invite-Code': getInvite() };
+  const me = getMyName();
+  let url = API_BASE + path;
+  if (me) {
+    if (headerSafe(me)) headers['X-Viewer-Name'] = me;
+    if (method === 'GET') url += (url.includes('?') ? '&' : '?') + 'viewer=' + encodeURIComponent(me);
+  }
+  if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
+  let res;
   try {
-    const url = READ_URL + (READ_URL.includes('?') ? '&' : '?') + 't=' + Date.now();
-    const res = await fetch(url, { cache: 'no-store' });
-    if (!res.ok) throw new Error('Load failed');
-    const data = await res.json();
+    res = await fetch(url, {
+      method,
+      headers,
+      cache: 'no-store',
+      signal: opts.signal,
+      body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined
+    });
+  } catch (e) {
+    const err = new Error('Could not reach the gift list. Check your connection and try again.');
+    err.code = 'network';
+    throw err;
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(data.message || ('Request failed (' + res.status + ')'));
+    err.status = res.status;
+    err.code = data.error || '';
+    if (res.status === 401 && !opts.quiet) showInvitePrompt(true);
+    throw err;
+  }
+  return data;
+}
+
+function friendlyError(e) {
+  if (!e) return 'Something went wrong. Please try again.';
+  if (e.code === 'already_claimed') return 'Oh, sleigh bells! Someone else just claimed that gift. 🎁 Pick another one, or check back later.';
+  if (e.status === 401) return 'Enter the family code to keep going.';
+  if (e.status === 404 || e.status === 410) return 'That gift was just removed by someone else.';
+  if (e.status === 503) return 'The list is busy right now. Please try again in a moment.';
+  if (e.status >= 500) return 'The gift list had a hiccup. Please try again.';
+  return e.message || 'Something went wrong. Please try again.';
+}
+
+function replaceGift(g) {
+  if (!g || !g.id) return;
+  const i = gifts.findIndex(x => x.id === g.id);
+  if (i >= 0) gifts[i] = g;
+  else gifts.push(g);
+}
+
+async function loadGifts(force) {
+  if (!getInvite()) { showInvitePrompt(false); return; }
+  if (pendingOps > 0 && !force) return;
+  const seq = mutationSeq;
+  lastLoadAt = Date.now();
+  try {
+    const data = await api('/gifts');
+    // Skip stale results if a change was made while this request was in flight.
+    if (seq !== mutationSeq || (pendingOps > 0 && !force)) return;
     gifts = Array.isArray(data.gifts) ? data.gifts : [];
     render();
-    document.getElementById('status').textContent = 'Live • Updates every few seconds';
+    setStatus(LIVE_TEXT);
   } catch (e) {
-    document.getElementById('status').textContent = 'Could not load list. Refresh to try again.';
+    if (e.status === 401) {
+      inviteRetry = () => loadGifts(true);
+      setStatus('Enter the family code to see the list.');
+    } else {
+      setStatus('Could not load list. Refresh to try again.');
+    }
   }
 }
 
-async function saveGifts() {
-  isSaving = true;
+// Runs one change on the server. The page already shows the change; the server's copy of
+// the gift replaces it when it answers. On failure, the list is reloaded from the server.
+async function runOp(call, opts = {}) {
+  pendingOps++;
+  mutationSeq++;
+  if (!opts.silent) setStatus('Saving...');
+  let ok = false;
   try {
-    document.getElementById('status').textContent = 'Saving...';
-    const res = await fetch(WRITE_URL, {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ gifts })
-    });
-    if (!res.ok) {
-      const text = await res.text();
-      document.getElementById('status').textContent = `Save failed (${res.status}): ${text.slice(0, 80)}`;
-      return false;
-    }
-    document.getElementById('status').textContent = 'Saved! Live • Updates every few seconds';
-    return true;
+    const data = await call();
+    if (data && data.gift && !opts.skipReplace) replaceGift(data.gift);
+    if (opts.onSuccess) opts.onSuccess(data);
+    render();
+    if (!opts.silent) setStatus('Saved! ' + LIVE_TEXT);
+    ok = data || true;
   } catch (e) {
-    document.getElementById('status').textContent = 'Save error: ' + e.message;
-    return false;
+    if (e.status === 401) inviteRetry = () => runOp(call, opts);
+    if (!opts.silent || e.status === 401) setStatus(friendlyError(e));
   } finally {
-    isSaving = false;
+    pendingOps--;
   }
+  if (!ok) {
+    const msg = document.getElementById('status').textContent;
+    await loadGifts(true);
+    setStatus(msg);
+  }
+  return ok;
 }
+
+function giftPath(g, action) {
+  return '/gifts/' + encodeURIComponent(g.id) + (action ? '/' + action : '');
+}
+
+// ---- Family code prompt ----
+function showInvitePrompt(expired) {
+  const modal = document.getElementById('inviteModal');
+  if (!modal) return;
+  if (expired) saveInvite('');
+  if (!modal.classList.contains('open')) {
+    document.getElementById('inviteHint').textContent = expired
+      ? 'That family code didn’t work. Please enter it again to keep going.'
+      : 'Ho ho ho! Enter the family code to open the gift list. You only need to do this once on this device.';
+    document.getElementById('inviteError').textContent = '';
+    openModal(modal);
+  }
+  setTimeout(() => { const i = document.getElementById('inviteCode'); if (i) i.focus(); }, 30);
+}
+
+document.getElementById('inviteForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const input = document.getElementById('inviteCode');
+  const errEl = document.getElementById('inviteError');
+  const btn = document.getElementById('inviteSubmit');
+  const code = input.value.trim();
+  if (!code) { errEl.textContent = 'Enter the family code.'; return; }
+  btn.disabled = true;
+  errEl.textContent = '';
+  try {
+    const res = await fetch(API_BASE + '/invite', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      cache: 'no-store',
+      body: JSON.stringify({ code })
+    });
+    if (res.status === 401) {
+      errEl.textContent = 'Hmm, that’s not it. Check the spelling, or ask family for the code. 🎅';
+      input.select();
+      return;
+    }
+    if (!res.ok) throw new Error('check failed');
+    saveInvite(code);
+    input.value = '';
+    closeModal(document.getElementById('inviteModal'));
+    const retry = inviteRetry;
+    inviteRetry = null;
+    await loadGifts(true);
+    if (retry) await retry();
+  } catch (err) {
+    errEl.textContent = 'Could not reach the gift list. Check your connection and try again.';
+  } finally {
+    btn.disabled = false;
+  }
+});
 
 function burstConfetti(x, y) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -886,6 +1449,10 @@ function openAddModal() {
   const hint = document.getElementById('addForHint');
   if (hint) hint.textContent = 'This will be added to ' + viewingPerson + '\'s list.';
   storeAutofilled = false;
+  const groupRow = document.getElementById('giftGroupRow');
+  const ownList = getMyName() && namesMatch(viewingPerson, getMyName());
+  if (groupRow) groupRow.style.display = ownList ? 'none' : '';
+  if (ownList) document.getElementById('giftGroup').checked = false;
   openModal(document.getElementById('addModal'));
   const name = document.getElementById('giftName');
   if (name) name.focus();
@@ -901,6 +1468,7 @@ async function claimGift(index) {
   let name = getMyName();
   if (!name) {
     pendingClaimIndex = index;
+    pendingChipKey = null;
     openIdentityModal(true);
     document.getElementById('status').textContent = 'Enter your name first to claim a gift.';
     return;
@@ -910,28 +1478,111 @@ async function claimGift(index) {
     document.getElementById('status').textContent = 'This gift is on your list, so it can\'t be claimed from here.';
     return;
   }
-  gifts[index].claimed = true;
-  gifts[index].claimedBy = name;
+  const g = gifts[index];
   const btn = document.querySelector('button.claim[onclick="claimGift(' + index + ')"]');
-  if (btn) {
-    const r = btn.getBoundingClientRect();
-    burstConfetti(r.left + r.width / 2, r.top + r.height / 2);
-  } else {
-    burstConfetti();
-  }
+  const r = btn ? btn.getBoundingClientRect() : null;
+  g.claimed = true;
+  g.mine = true;
+  g.bought = false;
   render();
-  const ok = await saveGifts();
-  if (!ok) await loadGifts();
+  await runOp(() => api(giftPath(g, 'claim'), { method: 'POST', body: { name } }), {
+    onSuccess: () => {
+      if (r) burstConfetti(r.left + r.width / 2, r.top + r.height / 2);
+      else burstConfetti();
+    }
+  });
 }
 
 async function unclaimGift(index) {
   if (!gifts[index] || !gifts[index].claimed) return;
   if (!canUnclaim(gifts[index])) return;
-  gifts[index].claimed = false;
-  delete gifts[index].claimedBy;
+  const g = gifts[index];
+  g.claimed = false;
+  g.mine = false;
+  g.bought = false;
   render();
-  const ok = await saveGifts();
-  if (!ok) await loadGifts();
+  await runOp(() => api(giftPath(g, 'unclaim'), { method: 'POST', body: { name: getMyName() } }));
+}
+
+// Only the person who claimed a gift can mark it bought (or undo that).
+async function toggleBought(index) {
+  const g = gifts[index];
+  if (!g || !canUnclaim(g)) return;
+  g.bought = !g.bought;
+  const bought = g.bought;
+  if (bought) burstConfetti();
+  render();
+  await runOp(() => api(giftPath(g, 'bought'), { method: 'POST', body: { name: getMyName(), bought } }));
+}
+
+async function toggleTop(index) {
+  const g = gifts[index];
+  if (!g) return;
+  g.top = !g.top;
+  const top = g.top;
+  render();
+  await runOp(() => api(giftPath(g, 'top'), { method: 'POST', body: { name: getMyName(), top } }));
+}
+
+async function toggleGroup(index) {
+  const g = gifts[index];
+  if (!g || isGiftForViewer(g)) return;
+  if (g.group && chipInsOf(g).length) {
+    document.getElementById('status').textContent = 'Remove the chip-ins first, then turn off Group gift.';
+    return;
+  }
+  g.group = !g.group;
+  if (g.group && !Array.isArray(g.chipIns)) g.chipIns = [];
+  const group = g.group;
+  render();
+  await runOp(() => api(giftPath(g, 'group'), { method: 'POST', body: { name: getMyName(), group } }));
+}
+
+function openChipModal(index) {
+  const g = gifts[index];
+  if (!g || !g.group || isGiftForViewer(g)) return;
+  if (!getMyName()) {
+    pendingClaimIndex = null;
+    pendingChipKey = giftKey(g);
+    openIdentityModal(true);
+    document.getElementById('status').textContent = 'Enter your name first to chip in.';
+    return;
+  }
+  chipTargetKey = giftKey(g);
+  const mine = myChipIn(g);
+  document.getElementById('chipHint').textContent = 'For “' + (g.name || 'this gift') + '”. Only people other than ' + (g.for || 'the recipient') + ' will see your name.';
+  document.getElementById('chipAmount').value = mine && mine.amount ? mine.amount : '';
+  openModal(document.getElementById('chipModal'));
+  document.getElementById('chipAmount').focus();
+}
+
+async function submitChipIn(amountStr) {
+  const i = findGiftIndexByKey(chipTargetKey);
+  const me = getMyName();
+  const g = gifts[i];
+  if (!g || !me || !g.group || isGiftForViewer(g)) return;
+  const amount = (amountStr || '').trim();
+  const list = chipInsOf(g).slice();
+  const at = list.findIndex(c => namesMatch(c.name, me));
+  const entry = { name: me, amount, at: new Date().toISOString() };
+  if (at >= 0) list[at] = entry; else list.push(entry);
+  g.chipIns = list;
+  burstConfetti();
+  render();
+  await runOp(() => api(giftPath(g, 'chip'), { method: 'POST', body: { name: me, amount } }));
+}
+
+// People can only remove their own chip-in.
+async function removeChipIn(index) {
+  const g = gifts[index];
+  const me = getMyName();
+  if (!g || !me) return;
+  const before = chipInsOf(g);
+  const after = before.filter(c => !namesMatch(c.name, me));
+  if (after.length === before.length) return;
+  g.chipIns = after;
+  render();
+  await runOp(() => api(giftPath(g, 'unchip'), { method: 'POST', body: { name: me } }));
 }
 
 function hideUndoToast() {
@@ -941,9 +1592,9 @@ function hideUndoToast() {
   if (toast) toast.classList.remove('open');
 }
 
-function showUndoToast(gift, index) {
+function showUndoToast(gift, index, pending) {
   if (undoTimer) clearTimeout(undoTimer);
-  undoState = { gift, index };
+  undoState = { gift, index, pending };
   const toast = document.getElementById('undoToast');
   if (toast) toast.classList.add('open');
   undoTimer = setTimeout(hideUndoToast, 6000);
@@ -951,13 +1602,14 @@ function showUndoToast(gift, index) {
 
 async function undoDelete() {
   if (!undoState) return;
-  const { gift, index } = undoState;
+  const { gift, index, pending } = undoState;
   hideUndoToast();
+  // Let the delete reach the server first, so the restore can't land before it.
+  if (pending) { const deleted = await pending; if (!deleted) return; }
   const at = Math.max(0, Math.min(index, gifts.length));
-  gifts.splice(at, 0, gift);
+  if (!gifts.some(x => x.id === gift.id)) gifts.splice(at, 0, gift);
   render();
-  const ok = await saveGifts();
-  if (!ok) await loadGifts();
+  await runOp(() => api(giftPath(gift, 'restore'), { method: 'POST', body: { name: getMyName() } }));
 }
 
 async function deleteGift(index) {
@@ -966,12 +1618,10 @@ async function deleteGift(index) {
   const insertAt = index;
   gifts.splice(index, 1);
   render();
-  showUndoToast(snapshot, insertAt);
-  const ok = await saveGifts();
-  if (!ok) {
-    hideUndoToast();
-    await loadGifts();
-  }
+  const pending = runOp(() => api(giftPath(snapshot), { method: 'DELETE' }), { skipReplace: true });
+  showUndoToast(snapshot, insertAt, pending);
+  const ok = await pending;
+  if (!ok && undoState && undoState.pending === pending) hideUndoToast();
 }
 
 function maybeAutofillStore() {
@@ -1004,7 +1654,10 @@ document.getElementById('addForm').addEventListener('submit', async (e) => {
   const linkVal = document.getElementById('giftLink').value.trim();
   let storeVal = storeInput.value.trim();
   if (!storeVal) storeVal = storeFromLink(linkVal);
+  const manualImage = safeUrl(document.getElementById('giftImage').value);
+  const ownList = getMyName() && namesMatch(viewingPerson, getMyName());
   const gift = {
+    id: 'pending-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
     for: viewingPerson,
     name: document.getElementById('giftName').value.trim(),
     link: linkVal,
@@ -1014,22 +1667,40 @@ document.getElementById('addForm').addEventListener('submit', async (e) => {
     claimed: false,
     added: new Date().toISOString()
   };
+  if (manualImage) gift.image = manualImage;
+  if (document.getElementById('giftTop').checked) gift.top = true;
+  if (!ownList && document.getElementById('giftGroup').checked) { gift.group = true; gift.chipIns = []; }
   if (!gift.for || !gift.name) {
     document.getElementById('status').textContent = 'Please choose a person and enter a gift name.';
     return;
   }
   gifts.push(gift);
   render();
-  document.getElementById('giftName').value = '';
-  document.getElementById('giftLink').value = '';
-  document.getElementById('giftStore').value = '';
-  document.getElementById('giftPrice').value = '';
-  document.getElementById('giftNotes').value = '';
+  ['giftName', 'giftLink', 'giftImage', 'giftStore', 'giftPrice', 'giftNotes'].forEach(id => { document.getElementById(id).value = ''; });
+  document.getElementById('giftTop').checked = false;
+  document.getElementById('giftGroup').checked = false;
   storeAutofilled = false;
   closeModal(document.getElementById('addModal'));
-  const ok = await saveGifts();
-  if (!ok) await loadGifts();
+  const tempId = gift.id;
+  const body = { for: gift.for, name: gift.name, link: gift.link, store: gift.store, price: gift.price, notes: gift.notes, image: gift.image || '', top: !!gift.top, group: !!gift.group, addedBy: getMyName() };
+  const ok = await runOp(() => api('/gifts', { method: 'POST', body }), {
+    skipReplace: true,
+    onSuccess: (data) => {
+      const i = gifts.findIndex(x => x.id === tempId);
+      if (i >= 0) gifts[i] = data.gift; else replaceGift(data.gift);
+    }
+  });
+  // Photo lookup happens after the gift is saved and never blocks or fails the add.
+  if (ok && ok.gift && !ok.gift.image && ok.gift.link) enrichGiftImage(ok.gift.id);
 });
+
+document.getElementById('chipForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  closeModal(document.getElementById('chipModal'));
+  await submitChipIn(document.getElementById('chipAmount').value);
+});
+document.getElementById('chipClose').addEventListener('click', () => closeModal(document.getElementById('chipModal')));
+document.getElementById('chipModal').addEventListener('click', (e) => { if (e.target === document.getElementById('chipModal')) closeModal(e.target); });
 
 document.getElementById('claimerForm').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -1038,15 +1709,23 @@ document.getElementById('claimerForm').addEventListener('submit', async (e) => {
     document.getElementById('status').textContent = 'Enter your name so claimed gifts can be saved to your list.';
     return;
   }
+  const pendingId = pendingClaimIndex != null && gifts[pendingClaimIndex] ? gifts[pendingClaimIndex].id : null;
+  const pendingChip = pendingChipKey;
+  pendingClaimIndex = null;
+  pendingChipKey = null;
   saveMyName(name);
   document.getElementById('claimerName').value = name;
   closeModal(document.getElementById('identityModal'));
   render();
+  // What the server shows depends on who you are, so refresh the list for the new name.
+  await loadGifts(true);
   document.getElementById('status').textContent = 'Name saved on this device.';
-  const pending = pendingClaimIndex;
-  pendingClaimIndex = null;
-  if (pending != null && gifts[pending] && !gifts[pending].claimed) {
+  const pending = pendingId ? findGiftIndexByKey(pendingId) : -1;
+  if (pending >= 0 && !gifts[pending].claimed) {
     await claimGift(pending);
+  } else if (pendingChip) {
+    const ci = findGiftIndexByKey(pendingChip);
+    if (ci >= 0) openChipModal(ci);
   }
 });
 
@@ -1083,8 +1762,8 @@ document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   const toast = document.getElementById('undoToast');
   if (toast && toast.classList.contains('open')) { /* leave toast; close modals first */ }
-  const open = [...document.querySelectorAll('.modal-backdrop.open')];
-  if (open.length) closeModal(open[open.length - 1]);
+  const open = [...document.querySelectorAll('.modal-backdrop.open')].filter(m => m.id !== 'inviteModal');
+  if (open.length && !document.getElementById('inviteModal').classList.contains('open')) closeModal(open[open.length - 1]);
 });
 
 loadGifts();
@@ -1092,6 +1771,8 @@ startPolling();
 renderPersonButtons();
 renderIdentity();
 render();
+renderCountdown();
+setInterval(renderCountdown, 60 * 1000);
 </script>
 </body>
 </html>
